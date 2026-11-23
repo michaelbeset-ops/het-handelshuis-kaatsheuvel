@@ -1,38 +1,76 @@
 ---
+// Privacyverklaring. Alleen wat klopt met hoe de winkel en deze website werken:
+// contact via telefoon, WhatsApp en e-mail (Hotmail); geen formulieren die zelf iets versturen, geen cookies, geen statistieken.
 import Base from '../layouts/Base.astro';
 import Kop from '../components/Kop.astro';
 import Voet from '../components/Voet.astro';
 import { site, url } from '../data/site';
+
+const bijgewerkt = '23 november 2026';
+const delen: { t: string; p: string[]; lijst?: string[] }[] = [
+  { t: 'Wie is verantwoordelijk', p: [`${site.naam}, ${site.straat}, ${site.postcode} ${site.plaats}. KvK-nummer 63834952. Voor vragen over uw gegevens belt of appt u naar ${site.tel}, of mailt u naar ${site.email}.`] },
+  {
+    t: 'Welke gegevens we krijgen',
+    p: ['We krijgen alleen gegevens die u ons zelf geeft:'],
+    lijst: [
+      'Als u belt of een WhatsApp-bericht stuurt: uw telefoonnummer, uw naam als u die noemt, en uw vraag. Stuurt u een foto van uw kamer mee, dan krijgen we die ook.',
+      'Als u mailt: uw e-mailadres, uw naam en uw bericht.',
+      'Als u iets koopt: uw naam, adres en telefoonnummer voor de factuur, en het afleveradres als we bezorgen.',
+      `Als u gebruikmaakt van de ophaalservice: uw adres en telefoonnummer, zodat we u thuis kunnen ophalen.`,
+    ],
+  },
+  {
+    t: 'Waarvoor en op welke grond',
+    p: ['We gebruiken uw gegevens alleen hiervoor:'],
+    lijst: [
+      'Uw vraag beantwoorden en een afspraak maken. Dat doen we omdat u ons daarom vraagt.',
+      'Uw bestelling uitvoeren, leveren en factureren. Dat is nodig voor de koopovereenkomst.',
+      'Onze administratie bijhouden. Dat is een wettelijke plicht.',
+    ],
+  },
+  { t: 'Geen reclame', p: ['We sturen geen nieuwsbrieven en bellen of appen u niet voor reclame. We verkopen of verhuren uw gegevens nooit.'] },
+  {
+    t: 'Wie uw gegevens verwerkt',
+    p: ['We delen uw gegevens niet met anderen, behalve als dat nodig is voor uw bestelling of als de wet het vraagt. Wel lopen uw berichten via diensten van anderen:'],
+    lijst: [
+      'WhatsApp is een dienst van Meta. Op WhatsApp-berichten is het privacybeleid van WhatsApp van toepassing.',
+      'Ons e-mailadres is van Hotmail, een dienst van Microsoft.',
+      'De website staat bij een hostingpartij. Die kan bij elk bezoek technische gegevens vastleggen, zoals uw IP-adres, om de website veilig te houden.',
+    ],
+  },
+  { t: 'Hoe lang we bewaren', p: ['Berichten en vragen bewaren we niet langer dan nodig is om u te helpen. Facturen en gegevens van een aankoop bewaren we 7 jaar, omdat de Belastingdienst dat verplicht.'] },
+  {
+    t: 'Deze website',
+    p: ['Deze website plaatst geen cookies en gebruikt geen statistieken, advertenties of ingesloten kaarten of video\'s. De lettertypen staan op de website zelf en worden niet bij een ander opgehaald.'],
+    lijst: [
+      'Het hulpje "Past hij bij u thuis?" op de pagina Hoekbanken rekent alleen in uw eigen browser. De maten die u invult worden niet opgeslagen of verstuurd. De knop opent WhatsApp met een vooraf ingevuld bericht; er wordt pas iets verstuurd als u dat daar zelf doet.',
+      'Links naar WhatsApp, Google, Facebook, Instagram en Marktplaats openen een aparte pagina of app. Daar geldt het privacybeleid van die partij.',
+    ],
+  },
+  { t: 'Uw rechten', p: [`U mag altijd vragen welke gegevens wij van u hebben, en vragen om ze aan te passen, over te dragen of te verwijderen. U kunt ook bezwaar maken tegen het gebruik ervan. Bel of app daarvoor naar ${site.tel}; we reageren binnen een maand. Bent u het niet eens met hoe wij met uw gegevens omgaan, dan kunt u een klacht indienen bij de Autoriteit Persoonsgegevens (autoriteitpersoonsgegevens.nl).`] },
+];
 ---
-<Base title="Privacyverklaring" description={`Hoe ${site.naam}, meubelwinkel in ${site.plaats}, omgaat met uw gegevens als u belt, een WhatsApp-bericht stuurt of iets laat bezorgen.`}>
+<Base title="Privacyverklaring" description={`Hoe ${site.naam}, meubelwinkel in ${site.plaats}, omgaat met uw gegevens als u belt, een WhatsApp-bericht stuurt, iets koopt of laat bezorgen.`}>
   <Kop thuis={false} />
-  <main id="inhoud" class="wrap grid gap-y-10 pb-28 pt-16 md:grid-cols-12 md:gap-x-8 lg:pt-24">
-    <div class="md:col-span-4">
-      <p><a href={url('')} class="link text-sm font-semibold">Terug naar de homepage</a></p>
-      <h1 class="mt-10 text-4xl">Privacy&shy;verklaring</h1>
-    </div>
-    <div class="max-w-2xl space-y-10 md:col-span-7 md:col-start-6 md:pt-20">
-      <section>
-        <h2 class="text-2xl">Wie wij zijn</h2>
-        <p class="mt-3 text-steen">{site.naam}, {site.straat}, {site.postcode} {site.plaats}. Telefoon en WhatsApp: <span class="num whitespace-nowrap">{site.tel}</span>. E-mail: <a href={`mailto:${site.email}`} class="link break-all">{site.email}</a>. KvK-nummer 63834952.</p>
-      </section>
-      <section>
-        <h2 class="text-2xl">Welke gegevens</h2>
-        <p class="mt-3 text-steen">Als u belt, mailt of een WhatsApp-bericht stuurt, krijgen wij uw naam, uw telefoonnummer en uw vraag, en bij een aankoop met bezorging het afleveradres. Die gebruiken we alleen voor uw vraag, uw bestelling en de levering.</p>
-        <p class="mt-3 text-steen">Het zoekformulier op deze website verstuurt zelf niets en slaat niets op. Het opent WhatsApp met een vooraf ingevuld bericht; er wordt pas iets verstuurd als u het daar zelf verstuurt.</p>
-      </section>
-      <section>
-        <h2 class="text-2xl">Hoe lang</h2>
-        <p class="mt-3 text-steen">Berichten en vragen bewaren we niet langer dan nodig is om u te helpen. Facturen en gegevens van een aankoop bewaren we 7 jaar, omdat de Belastingdienst dat verplicht.</p>
-      </section>
-      <section>
-        <h2 class="text-2xl">Cookies</h2>
-        <p class="mt-3 text-steen">Deze website plaatst geen cookies en gebruikt geen statistieken, advertenties of ingesloten kaarten. Links naar WhatsApp, Google, Facebook, Instagram en Marktplaats openen een aparte pagina of app.</p>
-      </section>
-      <section>
-        <h2 class="text-2xl">Uw rechten</h2>
-        <p class="mt-3 text-steen">U mag altijd vragen welke gegevens wij van u hebben, en vragen om ze aan te passen of te verwijderen. Bel of app daarvoor naar <span class="num whitespace-nowrap">{site.tel}</span>. Bent u het niet eens met hoe wij met uw gegevens omgaan, dan kunt u een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
-      </section>
+  <main id="inhoud">
+    <section class="bg-inkt pb-9 pt-6 text-wit md:pb-12 md:pt-8">
+      <div class="wrap">
+        <nav aria-label="Kruimelpad" class="text-sm text-wit/80">
+          <a href={url('')} class="text-wit/80 underline underline-offset-4 hover:text-wit">Home</a><span class="mx-2" aria-hidden="true">/</span><span>Privacyverklaring</span>
+        </nav>
+        <h1 class="mt-8 text-4xl md:mt-12">Privacy&shy;verklaring</h1>
+        <p class="mt-4 max-w-xl text-lg text-wit/90">Kort en duidelijk: welke gegevens we van u krijgen, waarvoor, en wat u daarover te zeggen heeft.</p>
+        <p class="mt-4 text-sm text-mist">Laatst bijgewerkt op {bijgewerkt}</p>
+      </div>
+    </section>
+    <div class="wrap grid grid-cols-1 gap-4 py-10 md:grid-cols-2 md:py-14">
+      {delen.map((d) => (
+        <section class="kaart p-6 md:p-7">
+          <h2 class="text-2xl">{d.t}</h2>
+          {d.p.map((x) => <p class="mt-3 text-steen">{x}</p>)}
+          {d.lijst && <ul class="mt-3 space-y-2.5 text-steen">{d.lijst.map((x) => <li class="flex gap-3"><span class="mt-[.6em] h-1.5 w-1.5 flex-none rounded-full bg-merk" aria-hidden="true"></span><span>{x}</span></li>)}</ul>}
+        </section>
+      ))}
     </div>
   </main>
   <Voet />

@@ -3,7 +3,7 @@
   "site": "https://www.handelshuis-kaatsheuvel.nl",
   "base": "",
   "githubPagesUrl": "https://michaelbeset-ops.github.io/sitefront/het-handelshuis-kaatsheuvel/",
-  "mode": "demo",
+  "mode": "klant",
   "language": "nl-NL",
   "branche": "meubels",
   "strategy": [
@@ -107,33 +107,80 @@
       ]
     },
     {
-      "name": "Hoekbanken en bankstellen",
-      "path": "/#collectie",
-      "summary": "Hoekbanken en bankstellen in leder, stof en microleer, op voorraad of op maat.",
+      "name": "Relaxstoelen",
+      "path": "/relaxstoelen/",
+      "summary": "Keuze uit meer dan 100 modellen relaxstoelen, voor betaalbare prijzen.",
       "keywords": [
-        "hoekbank kaatsheuvel",
-        "bankstel kopen tilburg",
-        "leren hoekbank brabant"
+        "relaxstoel kaatsheuvel",
+        "relaxstoel tilburg",
+        "relaxstoel waalwijk",
+        "relaxfauteuil kopen brabant"
       ]
     },
     {
-      "name": "Relaxstoelen en draaistoelen",
-      "path": "/#collectie",
-      "summary": "Keuze uit meer dan 100 modellen relaxstoelen, en luxe draaistoelen die direct leverbaar zijn.",
+      "name": "Hoekbanken",
+      "path": "/hoekbanken/",
+      "summary": "Hoekbanken in leder, stof en microleer. Veel op voorraad, of in alle maten en kleuren.",
       "keywords": [
-        "relaxstoel kaatsheuvel",
-        "relaxfauteuil waalwijk",
-        "draaistoel direct leverbaar"
+        "hoekbank kaatsheuvel",
+        "hoekbank tilburg",
+        "hoekbank waalwijk",
+        "hoekbank op maat brabant"
+      ]
+    },
+    {
+      "name": "Bankstellen",
+      "path": "/bankstellen/",
+      "summary": "Bankstellen 3+2 zits of een losse bank. Ook op maat, in diverse kleuren.",
+      "keywords": [
+        "bankstel kaatsheuvel",
+        "bankstel tilburg",
+        "bankstel waalwijk",
+        "bankstel op maat brabant"
+      ]
+    },
+    {
+      "name": "Draaistoelen",
+      "path": "/draaistoelen/",
+      "summary": "Luxe draaistoelen in diverse kleuren. Direct leverbaar.",
+      "keywords": [
+        "draaistoelen kaatsheuvel",
+        "draaistoel tilburg",
+        "draaibare eetkamerstoelen waalwijk",
+        "draaifauteuil brabant"
+      ]
+    },
+    {
+      "name": "Eettafels en stoelen",
+      "path": "/eettafels/",
+      "summary": "Eettafels van mango hout, ovaal of rond, en eetkamerstoelen in diverse kleuren.",
+      "keywords": [
+        "eettafel kaatsheuvel",
+        "eettafel mango hout tilburg",
+        "eetkamerstoelen waalwijk",
+        "boomstam tafel brabant"
+      ]
+    },
+    {
+      "name": "Mango houten meubels",
+      "path": "/mango-houten-meubels/",
+      "summary": "Salontafels, kasten, dressoirs en tv-meubels van mango hout, voor scherpe prijzen.",
+      "keywords": [
+        "mango houten meubels kaatsheuvel",
+        "mango hout salontafel tilburg",
+        "mango houten kast waalwijk",
+        "mango dressoir brabant"
       ]
     },
     {
       "name": "Boxsprings en hoog-laag bedden",
-      "path": "/#collectie",
+      "path": "/boxsprings-en-bedden/",
       "summary": "Boxsprings, medische boxsprings en hoog-laag bedden.",
       "keywords": [
         "boxspring kaatsheuvel",
-        "hoog laag bed brabant",
-        "medische boxspring"
+        "hoog-laag bed tilburg",
+        "medische boxspring waalwijk",
+        "hoog laag bed kopen brabant"
       ]
     },
     {

@@ -1,0 +1,53 @@
+---
+// Veelgestelde vragen als gesprek (chatbubbels).
+// Desktop: de eerste `toon` vragen onder elkaar. Mobiel: één vraag met antwoord, daaronder een rij vragen om te kiezen.
+// `vragen` staat al in de volgorde waarin ze getoond worden.
+import Icoon from './Icoon.astro';
+import { url, waHoi } from '../data/site';
+
+interface Props { vragen: { q: string; a: string }[]; toon?: number; kop?: string; lead?: string; donker?: boolean; alle?: boolean; id?: string; wa?: string }
+const { vragen, toon = 3, kop = 'Vraag het ons gewoon.', lead = 'De meeste vragen krijgen we via WhatsApp. Staat uw vraag er niet bij, dan beantwoorden we die graag persoonlijk.', donker = false, alle = true, id = 'vragen', wa = waHoi } = Astro.props;
+const tweede = donker ? 'knop-wit' : 'knop-rand';
+---
+<section id={id} class={`py-10 md:py-14 ${donker ? 'bg-inkt text-wit' : ''}`} aria-labelledby={`t-${id}`} data-chat>
+  <div class="wrap grid grid-cols-1 items-center gap-y-5 lg:grid-cols-12 lg:gap-x-14">
+    <div class="min-w-0 lg:col-span-5">
+      <h2 id={`t-${id}`} class="text-[2.1rem] md:text-[2.8rem]">{kop}</h2>
+      <p class={`mt-4 hidden max-w-sm text-lg md:block ${donker ? 'text-mist' : 'text-steen'}`}>{lead}</p>
+      <div class="mt-6 hidden flex-wrap gap-3 md:flex">
+        <a href={wa} class="knop knop-merk"><Icoon naam="wa" />Stel uw vraag</a>
+        {alle && <a href={url('veelgestelde-vragen/')} class={`knop ${tweede}`}>Alle vragen</a>}
+      </div>
+    </div>
+    <div class="chat min-w-0 lg:col-span-7">
+      {vragen.map((f, i) => (
+        <div class="chat-paar space-y-2" data-paar={i} data-vast={i < toon ? 'ja' : 'nee'} data-aan={i === 0 ? 'ja' : 'nee'}>
+          <p class={`ml-auto w-fit max-w-[85%] rounded-[14px] rounded-br-[4px] px-4 py-2.5 font-bold text-wit ${donker ? 'bg-merk' : 'bg-inkt'}`}>{f.q}</p>
+          <p class={`w-fit max-w-[92%] rounded-[14px] rounded-bl-[4px] bg-wit px-4 py-2.5 text-steen ${donker ? '' : 'border border-lijn-licht'}`}>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+  {vragen.length > 1 && (
+    <ul class="veeg mt-4 flex gap-2 overflow-x-auto px-5 pb-1 md:hidden" aria-label="Kies een vraag">
+      {vragen.map((f, i) => <li class="flex-none"><button type="button" data-chat-knop={i} aria-pressed={i === 0 ? 'true' : 'false'} class={`chat-keuze min-h-10 cursor-pointer whitespace-nowrap rounded-full border px-4 text-[.95rem] font-medium ${donker ? 'is-donker border-wit/30 text-wit' : 'border-linnen-3 bg-wit text-inkt'}`}>{f.q}</button></li>)}
+    </ul>
+  )}
+  <div class="wrap mt-4 flex gap-3 md:hidden">
+    <a href={wa} class="knop knop-merk min-h-12 flex-1 px-3 text-[1rem]"><Icoon naam="wa" />Stel uw vraag</a>
+    {alle && <a href={url('veelgestelde-vragen/')} class={`knop ${tweede} min-h-12 px-4 text-[1rem]`}>Alle vragen</a>}
+  </div>
+</section>
+
+<script>
+  // Chat op mobiel: een vraag kiezen toont dat paar; de gekozen knop schuift in beeld.
+  document.querySelectorAll<HTMLElement>('[data-chat]').forEach((el) => {
+    const paren = [...el.querySelectorAll<HTMLElement>('[data-paar]')];
+    const knoppen = [...el.querySelectorAll<HTMLButtonElement>('[data-chat-knop]')];
+    knoppen.forEach((k, i) => k.addEventListener('click', () => {
+      paren.forEach((p, j) => { p.dataset.aan = j === i ? 'ja' : 'nee'; });
+      knoppen.forEach((x, j) => x.setAttribute('aria-pressed', String(j === i)));
+      k.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }));
+  });
+</script>

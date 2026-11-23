@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import kopUrl from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-900-normal.woff2?url';
+import kopUrl from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
 import SEO from '../components/SEO.astro';
 import { site } from '../data/site';
 
@@ -18,19 +18,21 @@ const { title, description, fullTitle = false, noindex = false, pageType, schema
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body class="min-h-dvh">
-    {site.voorstel && (
-      <div class="relative z-50 bg-merk text-wit">
-        <p class="wrap py-2 text-xs font-medium leading-snug" style="font-family: system-ui, sans-serif">
-          Ontwerpvoorstel van Sitefront voor {site.naam}. Dit is niet de officiele website.{" "}
-          <a href="https://www.sitefront.nl" class="font-bold underline underline-offset-2">sitefront.nl</a>
-        </p>
-      </div>
-    )}
     <a href="#inhoud" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-wit focus:px-4 focus:py-2 focus:text-inkt">Naar de inhoud</a>
     <slot />
     <script>
       const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
       document.querySelectorAll('.rijs').forEach((el) => io.observe(el));
+      // Veegkaarten op mobiel: de stippen volgen de kaart die in beeld is.
+      document.querySelectorAll<HTMLElement>('[data-veeg]').forEach((lijst) => {
+        const stippen = [...(lijst.parentElement?.querySelectorAll<HTMLElement>('[data-stippen] span') ?? [])];
+        const kaarten = [...lijst.children] as HTMLElement[];
+        lijst.addEventListener('scroll', () => {
+          const midden = lijst.scrollLeft + lijst.clientWidth / 2;
+          const nu = kaarten.findIndex((k) => k.offsetLeft <= midden && midden < k.offsetLeft + k.offsetWidth + 12);
+          stippen.forEach((st, i) => { st.className = `h-2 rounded-full transition-all duration-300 ${i === nu ? 'w-6 bg-merk' : 'w-2 bg-linnen-3'}`; });
+        }, { passive: true });
+      });
     </script>
   </body>
 </html>

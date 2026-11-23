@@ -4,39 +4,31 @@ import Base from '../layouts/Base.astro';
 import Kop from '../components/Kop.astro';
 import Voet from '../components/Voet.astro';
 import Icoon from '../components/Icoon.astro';
-import Standen from '../components/Standen.astro';
-import { site, reviews, faq, url, waHoi, waMet, tijdVan } from '../data/site';
+import Showroom from '../components/Showroom.astro';
+import bBox from '../assets/b-box.jpg';
+import cHoekFoto from '../assets/c-hoek.jpg';
+import Gesprek from '../components/Gesprek.astro';
+import Ophaalstrook from '../components/Ophaalstrook.astro';
+import Merk from '../components/Merk.astro';
+import { soorten as productSoorten } from '../data/soorten';
+import staopD from '../assets/staop-d.jpg';
+import { site, reviews, faq, url, waHoi, waMet } from '../data/site';
 import { faqNode } from '../lib/schema';
 
 // Hero: Unsplash-sfeerfoto (ter illustratie). Alle andere foto's komen uit hun eigen Marktplaats-advertenties.
 // Zie src/assets/BRONNEN.txt.
 import hero from '../assets/hero.jpg';
 import heroM from '../assets/hero-m.jpg';
-import cHoek from '../assets/c-hoek.jpg';
-import cBank from '../assets/c-bank.jpg';
-import cRelax from '../assets/c-relax.jpg';
-import cStaop from '../assets/c-staop.jpg';
-import cTafel from '../assets/c-tafel.jpg';
-import cMango from '../assets/c-mango.jpg';
-import cDraai from '../assets/c-draai.jpg';
 import maatwerk from '../assets/maatwerk.jpg';
-import sRelax from '../assets/s-relax.jpg';
-import sTafels from '../assets/s-tafels.jpg';
-import sFauteuil from '../assets/s-fauteuil.jpg';
-import sLeer from '../assets/s-leer.jpg';
 
 const hd = await getImage({ src: hero, widths: [960, 1400, 2000, 2400], format: 'webp', quality: 64 });
 const hm = await getImage({ src: heroM, widths: [480, 780, 1100], format: 'webp', quality: 62 });
 const vraag = (wat: string) => waMet(`Hallo Het Handelshuis, ik zoek ${wat}.`);
 
-// Collectie: alleen wat in hun eigen advertenties staat (bron/mp).
-const collectie = [
-  { t: 'Relaxstoelen', d: 'Keuze uit meer dan 100 modellen. Moderne relaxstoelen voor betaalbare prijzen.', src: cRelax, alt: 'Rij relaxstoelen in warme kleuren voor een rode bakstenen wand', wa: 'een relaxstoel' },
-  { t: 'Hoekbanken', d: 'In leder, stof en microleer. Veel modellen op voorraad, of in alle maten en kleuren.', src: cHoek, alt: 'Lichte hoekbank met longchair voor de bakstenen wand in de showroom', wa: 'een hoekbank' },
-  { t: 'Bankstellen', d: '3+2 zits of een losse bank. Ook op maat, in diverse kleuren of volledig in één kleur.', src: cBank, alt: 'Grijs bankstel 3+2 zits tegen een witte bakstenen wand', wa: 'een bankstel' },
-  { t: 'Draaistoelen', d: 'Luxe draaistoelen in diverse kleuren. Direct leverbaar.', src: cDraai, alt: 'Vier draaistoelen in grijs, groen, wit en taupe op een rij in de showroom', wa: 'draaistoelen' },
-  { t: 'Eettafels en stoelen', d: 'Eettafels van mango hout, ovaal of rond, en eetkamerstoelen in diverse kleuren.', src: cTafel, alt: 'Boomstam eettafel met groene eetkamerstoelen', wa: 'een eettafel of eetkamerstoelen' },
-  { t: 'Mango houten meubels', d: 'Salontafels, kasten en dressoirs. Veel van mango hout, voor scherpe prijzen.', src: cMango, alt: 'Mango houten tv-meubel en salontafels met zwart staal', wa: 'mango houten meubels' },
+// Tegels van de collectie: sta-op stoelen voorop, daarna de soorten uit src/data/soorten.ts (zonder de slaapkamer, die heeft een eigen rode tegel).
+const tegels = [
+  { t: 'Sta-op stoelen', d: 'Een stoel die u helpt bij het opstaan en bij het gaan zitten. In microleder, echt leder en stof.', src: staopD, alt: 'Rij sta-op stoelen in donker leder, de voorste omhoog gekanteld', href: url('sta-op-stoelen/') },
+  ...productSoorten.filter((x) => x.fotos.length && x.slug !== 'boxsprings-en-bedden').map((x) => ({ t: x.naam, d: x.kort, src: x.fotos[0].src, alt: x.fotos[0].alt, href: url(`${x.slug}/`) })),
 ];
 const ook = ['Fauteuils', 'Salontafels', 'Dressoirs', 'Kasten', 'Schilderijen', 'Klokken'];
 // Slapen: opgave van de eigenaar (23-11-2026). Foto's volgen.
@@ -50,6 +42,16 @@ const opMaat = [
   'Koudschuim vullingen en stalen nosagvering',
 ];
 
+// Twee manieren om te kopen (uit hun advertenties "Bankstel op maat leverbaar" en "direct mee").
+const keuzes = [
+  { t: 'Direct mee', d: 'Veel hoekbanken en bankstellen staan op voorraad. Kom met een busje of aanhangwagen en neem hem gelijk mee.', punten: ['Op voorraad en direct leverbaar', 'Liever thuis? Dan bezorgen we het', 'Leder, stof en microleer'], cta: 'Wat staat er op voorraad?', href: vraag('een bank die ik direct mee kan nemen') },
+  { t: 'Op maat', d: 'Uit de vaste collectie maken we banken op de centimeter in de gewenste maat, en ook op kleur.', punten: ['Lounge-gedeelte, bredere zitting of hogere rug', 'Verstelbare armleuning en hoofdsteun', 'Diverse kleuren, of alles in één kleur'], cta: 'Bank op maat aanvragen', href: vraag('een bank op maat') },
+];
+
+// Vragen die als gesprek op de homepage staan (nummers in faq): geen vervoer, direct meenemen, op maat.
+const gesprekNrs = [3, 2, 6];
+const gesprekVragen = [...gesprekNrs.map((i) => faq[i]), ...faq.filter((_, i) => !gesprekNrs.includes(i))];
+
 const stappen = [
   ['Stuur uw wens', 'Via WhatsApp of telefoon: wat u zoekt, de maat en gerust een foto van de ruimte.'],
   ['Kom kijken', `Dinsdag tot en met zaterdag vanaf 11.00 uur. Geen vervoer? Binnen ${site.ophaalKm} km halen we u thuis op.`],
@@ -57,38 +59,16 @@ const stappen = [
   ['Mee of bezorgd', 'Direct mee met busje of aanhangwagen, of laat het thuis bezorgen.'],
 ];
 
-// Meubel zoeken: soorten met standaardmaat voor de tekening (cm), alleen om te schetsen.
-const soorten = [
-  { id: 'Hoekbank', a: 290, b: 220, la: 'Lange kant', lb: 'Korte kant' },
-  { id: 'Bankstel', a: 220, b: 95, la: 'Breedte bank', lb: 'Diepte' },
-  { id: 'Relaxstoel', a: 80, b: 90, la: 'Breedte', lb: 'Diepte' },
-  { id: 'Sta-op stoel', a: 80, b: 90, la: 'Breedte', lb: 'Diepte' },
-  { id: 'Eettafel', a: 200, b: 100, la: 'Lengte', lb: 'Breedte' },
-  { id: 'Boxspring', a: 160, b: 200, la: 'Breedte', lb: 'Lengte' },
-];
-const materialen = ['Leder', 'Stof', 'Microleer', 'Mango hout', 'Weet ik nog niet'];
-const voorkeur = ['Direct mee', 'Op maat', 'Allebei goed'];
-const dagen = ['Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag', 'Zondag'];
 const sterren = [1, 2, 3, 4, 5];
-const cijfers = [
-  ['1500 m²', 'showroom vol meubels'],
-  ['100+', 'modellen relaxstoelen'],
-  ['1990', 'sinds dat jaar vriendelijk geprijsde meubels'],
-  [site.google.score, `op Google, uit ${site.google.aantal} reviews`],
-];
 
-// Meenemen en bezorgen (Google-profiel en advertenties). Ophaalservice = klanten thuis ophalen (opgave eigenaar).
-const service = [
-  { icoon: 'pakje', t: 'Direct mee', d: 'Staat het op voorraad, dan neemt u het dezelfde dag mee met een busje of aanhangwagen.' },
-  { icoon: 'huis', t: 'Thuisbezorgd', d: 'Geen busje of aanhanger? Dan bezorgen we uw meubels bij u thuis.' },
-];
 ---
-<Base fullTitle title="Meubelwinkel Kaatsheuvel, sta-op stoelen | Het Handelshuis" description="Meubelwinkel in Kaatsheuvel, bij Tilburg, Waalwijk en Breda. Sta-op stoelen, relaxstoelen, hoekbanken en boxsprings. Direct mee of op maat." schema={faqNode(faq)}>
-  <div class="relative">
+<Base fullTitle title="Meubelwinkel Kaatsheuvel, sta-op stoelen | Het Handelshuis" description="Meubelwinkel in Kaatsheuvel, bij Tilburg, Waalwijk en Breda. Sta-op stoelen, relaxstoelen, hoekbanken en boxsprings. Direct mee of op maat." schema={faqNode(gesprekNrs.map((i) => faq[i]))}>
+  <!-- Kop en hero vullen samen precies het scherm (100svh), op elk formaat -->
+  <div class="relative flex h-[100svh] min-h-[33rem] flex-col">
     <Kop />
 
     <!-- 1. Hero: Unsplash-sfeerfoto van een leren hoekbank met donker verloop -->
-    <section class="relative isolate flex min-h-[calc(100svh-5rem)] items-end md:min-h-[calc(100svh-6rem)] lg:min-h-[calc(100svh-8.75rem)] overflow-hidden bg-inkt text-wit" aria-labelledby="inhoud">
+    <section class="relative isolate flex min-h-0 flex-1 items-end overflow-hidden bg-inkt text-wit" aria-labelledby="inhoud">
       <picture>
         <source media="(max-width: 767px)" srcset={hm.srcSet.attribute} sizes="100vw" />
         <source media="(min-width: 768px)" srcset={hd.srcSet.attribute} sizes="100vw" />
@@ -96,96 +76,63 @@ const service = [
       </picture>
       <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#222222c7_0%,#22222266_16%,#222222cc_32%,#222222e6_52%,#222222fa_100%)] md:bg-[linear-gradient(90deg,#222222f0_0%,#222222b8_38%,#22222233_72%,#2222221a_100%),linear-gradient(180deg,#222222b3_0%,#22222200_30%,#22222200_70%,#222222c2_100%)]" aria-hidden="true"></div>
 
-      <div class="wrap w-full pb-28 pt-24 md:pb-20 md:pt-28">
-        <div class="max-w-3xl">
-          <h1 id="inhoud"><span class="eyebrow eyebrow-licht font-sans leading-normal">Meubelwinkel in {site.plaats}</span><span class="mt-6 block text-hero">1500 m² aan <span class="text-merk-licht">meubels.</span></span></h1>
-          <p class="mt-7 max-w-xl text-lg leading-relaxed text-wit/90 md:text-[1.3rem]">Sta-op stoelen, relaxstoelen, hoekbanken, bankstellen en boxsprings. Veel op voorraad en direct mee te nemen, of op maat en in uw kleur.</p>
-          <div class="mt-9 flex flex-wrap gap-3">
-            <a href="#zoeken" class="knop knop-merk">Meubel zoeken<Icoon naam="pijl" /></a>
-            <a href={site.telHref} class="knop knop-wit num"><Icoon naam="tel" />{site.tel}</a>
+      <div class="hero-in wrap w-full pt-6 md:pb-14 md:pt-8 lg:pb-16">
+        <div class="max-w-4xl">
+          <h1 id="inhoud" class="hero-kop"><span class="eyebrow eyebrow-licht font-sans leading-normal">Meubelwinkel in {site.plaats}</span><span class="hero-titel mt-5 block lg:whitespace-nowrap">1500 m² aan <span class="text-merk-licht">meubels.</span></span></h1>
+          <p class="hero-lead mt-5 max-w-xl text-[1.06rem] leading-relaxed text-wit/90 md:mt-6 md:text-[1.3rem]">Sta-op stoelen, relaxstoelen, hoekbanken, bankstellen en boxsprings. Veel op voorraad en direct mee te nemen, of op maat en in uw kleur.</p>
+          <div class="hero-knoppen mt-7 flex flex-wrap gap-3 md:mt-8">
+            <a href={waHoi} class="knop knop-merk"><Icoon naam="wa" />Vraag wat er staat</a>
+            <a href={site.telHref} class="knop knop-wit num hidden md:inline-flex"><Icoon naam="tel" />{site.tel}</a>
           </div>
-          <ul class="mt-9 flex flex-wrap gap-x-7 gap-y-2.5 text-[.95rem] text-wit/90">
+          <ul class="hero-meta mt-7 flex flex-wrap gap-x-7 gap-y-2 text-[.95rem] text-wit/90 md:mt-8">
             <li class="flex items-center gap-2"><span class="flex text-merk-licht" aria-hidden="true">{sterren.map(() => <Icoon naam="ster" class="h-4 w-4" />)}</span><b class="num text-wit">{site.google.score}</b> op Google, {site.google.aantal} reviews</li>
             <li class="flex items-center gap-2"><Icoon naam="klok" class="h-4 w-4 text-merk-licht" /><span data-status>{site.open.kort}</span></li>
             <li class="flex items-center gap-2"><Icoon naam="bus" class="h-4 w-4 text-merk-licht" />Ophaalservice binnen {site.ophaalKm} km</li>
           </ul>
         </div>
       </div>
-      <p class="absolute bottom-7 right-10 hidden text-xs text-wit/60 lg:block">Sfeerfoto ter illustratie</p>
     </section>
 
   </div>
 
   <main>
-    <!-- 2. Cijfers: alleen echte cijfers uit hun eigen advertenties, Facebook en Google -->
-    <section class="bg-merk text-wit" aria-label="In het kort">
-      <dl class="wrap grid grid-cols-2 gap-y-2 py-6 lg:grid-cols-4 lg:py-0">
-        {cijfers.map(([n, l], i) => (
-          <div class={`flex flex-col py-5 lg:py-12 ${i % 2 ? 'border-l border-lijn pl-6' : ''} ${i ? 'lg:border-l lg:border-lijn lg:pl-10' : ''}`}>
-            <dt class="mt-3 flex items-start gap-3 text-[.98rem] leading-snug text-wit/90"><span class="mt-[.6em] h-[2px] w-5 flex-none bg-wit" aria-hidden="true"></span>{l}</dt>
-            <dd class="num order-first whitespace-nowrap font-kop text-[clamp(2.7rem,2.6vw+1.9rem,4.4rem)] font-bold leading-none text-wit">{n}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-
-    <!-- 3. Collectie: fotokaarten met hun eigen foto's -->
-    <section id="collectie" class="py-24 md:py-32" aria-labelledby="t-coll">
+    <!-- 3. Collectie: mozaiek van fototegels, elke tegel linkt naar de eigen productpagina -->
+    <section id="collectie" class="pb-20 pt-12 md:pb-28 md:pt-16" aria-labelledby="t-coll">
       <div class="wrap">
         <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div class="rijs lg:col-span-7">
             <p class="eyebrow">Collectie</p>
             <h2 id="t-coll" class="mt-5 text-4xl">Van sta-op stoel tot hoekbank.</h2>
           </div>
-          <p class="rijs max-w-md text-lg text-steen lg:col-span-5 lg:col-start-8" style="--d:.05s">Stoelen, banken, tafels en bedden. Veel staat op voorraad en kan direct mee. Het aanbod wisselt, dus vraag gerust wat er nu staat.</p>
+          <p class="rijs max-w-md text-lg text-steen lg:col-span-5 lg:col-start-8" style="--d:.05s">Veel staat op voorraad en kan direct mee. Het aanbod wisselt, dus vraag gerust wat er nu staat.</p>
         </div>
-        <!-- Uitgelicht: sta-op stoelen -->
-        <article class="rijs kaart mt-12 grid grid-cols-1 overflow-hidden md:grid-cols-2 lg:mt-16 lg:grid-cols-12">
-          <div class="min-w-0 p-4 sm:p-5 lg:col-span-5">
-            <Standen />
-          </div>
-          <div class="flex min-w-0 flex-col justify-center p-7 sm:p-10 lg:col-span-7 lg:p-14">
-            <p class="inline-flex items-center gap-2 self-start rounded-full bg-linnen px-3.5 py-1.5 text-sm font-bold text-merk"><Icoon naam="ster" class="h-4 w-4" />Veel gevraagd</p>
-            <h3 class="mt-5 text-3xl">Sta-op stoelen</h3>
-            <p class="mt-4 max-w-xl text-lg text-steen">Een stoel die u helpt bij het opstaan en bij het gaan zitten. Kies een stand en zie wat de stoel doet. In de showroom probeert u het zelf.</p>
-            <ul class="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-              <li class="flex gap-3"><Icoon naam="vink" class="mt-1 h-5 w-5 flex-none text-merk" />Microleder, echt leder en stof</li>
-              <li class="flex gap-3"><Icoon naam="vink" class="mt-1 h-5 w-5 flex-none text-merk" />Diverse kleuren</li>
-              <li class="flex gap-3"><Icoon naam="vink" class="mt-1 h-5 w-5 flex-none text-merk" />Ook met relaxfunctie</li>
-              <li class="flex gap-3"><Icoon naam="vink" class="mt-1 h-5 w-5 flex-none text-merk" />Geen vervoer? Wij halen u op</li>
-            </ul>
-            <div class="mt-8 flex flex-wrap gap-3">
-              <a href={url('sta-op-stoelen/')} class="knop knop-merk">Bekijk sta-op stoelen<Icoon naam="pijl" /></a>
-              <a href={vraag('een sta-op stoel')} class="knop knop-rand"><Icoon naam="wa" />Vraag wat er staat</a>
-            </div>
-          </div>
-        </article>
-        <ul class="mt-5 grid gap-5 md:grid-cols-2 lg:mt-6 lg:grid-cols-3 lg:gap-6">
-          {collectie.map((c, i) => (
-            <li class="rijs" style={`--d:${(i % 3) * 0.06}s`}>
-              <article class="group flex h-full flex-col overflow-hidden rounded-[12px] bg-inkt text-wit transition-shadow duration-300 hover:shadow-[0_18px_40px_#22222240]">
-                <div class="overflow-hidden">
-                  <Image src={c.src} alt={c.alt} widths={[420, 640, 820]} sizes="(min-width: 1024px) 400px, (min-width: 768px) 46vw, 100vw" quality={72} class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-                </div>
-                <div class="flex flex-1 flex-col p-6 sm:p-7">
-                  <h3 class="text-[1.9rem]">{c.t}</h3>
-                  <p class="mt-3 text-mist">{c.d}</p>
-                  <a href={vraag(c.wa)} class="mt-auto inline-flex items-center gap-2 pt-6 font-bold text-merk-licht no-underline transition-colors hover:text-wit">Vraag wat er staat<Icoon naam="pijl" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></a>
-                </div>
-              </article>
+        <ul class="mt-10 grid auto-rows-[minmax(10.5rem,auto)] grid-cols-2 gap-3 md:mt-12 md:auto-rows-[15rem] md:gap-4 lg:grid-cols-4">
+          {tegels.map((c, i) => (
+            <li class={`rijs ${i === 0 ? 'col-span-2 row-span-2' : ''}`} style={`--d:${(i % 4) * 0.05}s`}>
+              <a href={c.href} class="group relative isolate flex h-full min-h-[10.5rem] items-end overflow-hidden rounded-[12px] text-wit no-underline">
+                <Image src={c.src} alt={c.alt} widths={[420, 720, 1000]} sizes={i === 0 ? '(min-width: 1024px) 620px, 100vw' : '(min-width: 1024px) 300px, 46vw'} quality={72} class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+                <span class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#22222200_40%,#222222eb_100%)]" aria-hidden="true"></span>
+                {i === 0 && <span class="absolute left-4 top-4 rounded-[8px] bg-merk px-3.5 py-1.5 text-sm font-bold md:left-5 md:top-5">Veel gevraagd</span>}
+                <span class={`flex w-full items-end justify-between gap-3 ${i === 0 ? 'p-5 md:p-8' : 'p-3.5 md:p-5'}`}>
+                  <span class="min-w-0">
+                    <h3 class={`font-kop font-bold leading-none ${i === 0 ? 'text-[clamp(2.1rem,3vw+1rem,3.6rem)]' : 'text-[1.3rem] md:text-[1.8rem]'}`}>{c.t}</h3>
+                    {i === 0 && <span class="mt-3 block max-w-md text-wit/90">{c.d}</span>}
+                  </span>
+                  <span class={`flex-none place-items-center rounded-full bg-wit text-inkt transition-colors duration-300 group-hover:bg-merk group-hover:text-wit ${i === 0 ? 'grid h-10 w-10' : 'hidden h-10 w-10 md:grid'}`}><Icoon naam="pijl" class="h-4 w-4" /></span>
+                </span>
+              </a>
             </li>
           ))}
+          <li class="rijs col-span-2">
+            <a href={url('boxsprings-en-bedden/')} class="group relative isolate flex h-full min-h-[11rem] flex-col justify-between gap-5 overflow-hidden rounded-[12px] bg-inkt p-5 text-wit no-underline md:p-8">
+              <Image src={bBox} alt="Boxspring met twee matrassen en gestoffeerd hoofdbord in de showroom" widths={[420, 720, 1000]} sizes="(min-width: 1024px) 620px, 100vw" quality={72} class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+              <span class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#222222b3_0%,#22222233_45%,#222222e6_100%)]" aria-hidden="true"></span>
+              <span class="flex items-start justify-between gap-4"><h3 class="font-kop text-[1.7rem] font-bold leading-none md:text-[2.2rem]">Ook voor de slaapkamer</h3><span class="grid h-10 w-10 flex-none place-items-center rounded-full bg-wit text-inkt"><Icoon naam="pijl" class="h-4 w-4" /></span></span>
+              <span class="flex flex-wrap gap-2">{slapen.map((t) => <span class="chip chip-donker">{t}</span>)}</span>
+            </a>
+          </li>
         </ul>
-        <div class="rijs mt-5 flex flex-col gap-6 rounded-[12px] bg-merk p-7 text-wit sm:p-9 lg:mt-6 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h3 class="text-[1.9rem]">Ook voor de slaapkamer</h3>
-            <ul class="mt-4 flex flex-wrap gap-2.5">
-              {slapen.map((t) => <li class="chip chip-donker">{t}</li>)}
-            </ul>
-          </div>
-          <a href={vraag('een boxspring of hoog-laag bed')} class="knop knop-wit shrink-0 self-start lg:self-center"><Icoon naam="wa" />Vraag wat er staat</a>
-        </div>
-        <div class="rijs mt-12 flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-10">
+        <div class="rijs mt-10 flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-10">
           <p class="shrink-0 pt-2 font-bold">Ook in de winkel</p>
           <ul class="flex flex-wrap gap-2.5">
             {ook.map((t) => <li class="chip">{t}</li>)}
@@ -194,225 +141,72 @@ const service = [
       </div>
     </section>
 
-    <!-- 4. Direct mee of op maat (donker) -->
-    <section id="op-maat" class="relative overflow-hidden bg-inkt py-24 text-wit md:py-32" aria-labelledby="t-maat">
-      <div class="wrap">
-        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div class="rijs lg:col-span-7">
-            <p class="eyebrow eyebrow-licht">Direct mee of op maat</p>
-            <h2 id="t-maat" class="mt-5 text-4xl">Vandaag mee, of in uw maat.</h2>
-          </div>
-          <p class="rijs max-w-md text-lg text-mist lg:col-span-5 lg:col-start-8" style="--d:.05s">Twee manieren om aan uw nieuwe bank te komen. Allebei in dezelfde showroom.</p>
+    <!-- 4. Direct mee of op maat: showroomfoto met twee kaarten eroverheen. Past op elk scherm in één beeld;
+         op mobiel staan de kaarten naast elkaar en veeg je van links naar rechts. -->
+    <section id="op-maat" class="maat pb-9 md:pb-12" aria-labelledby="t-maat">
+      <div class="maat-foto relative isolate bg-inkt pb-32 pt-9 text-wit md:pb-40 md:pt-12">
+        <Image src={maatwerk} alt="Witte U-vormige bank in de showroom, met glazen salontafel" widths={[720, 1024]} sizes="100vw" quality={72} class="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_45%]" />
+        <span class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#222222e6_0%,#222222a6_55%,#222222cc_100%)]" aria-hidden="true"></span>
+        <div class="wrap">
+          <p class="eyebrow eyebrow-licht">Direct mee of op maat</p>
+          <h2 id="t-maat" class="maat-kop mt-4 text-4xl">Vandaag mee, of in uw maat.</h2>
+          <p class="maat-lead mt-4 hidden max-w-xl text-lg text-wit/90 md:block">Twee manieren om aan uw nieuwe bank te komen. Allebei in dezelfde showroom.</p>
         </div>
-
-        <div class="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-12">
-          <article class="rijs flex flex-col rounded-[12px] border border-lijn bg-inkt-2 p-7 sm:p-9 lg:col-span-5">
-            <span class="stap-nr num text-merk-licht" aria-hidden="true">A</span>
-            <h3 class="mt-6 text-3xl">Direct mee</h3>
-            <p class="mt-4 text-lg leading-relaxed text-wit/85">Veel hoekbanken en bankstellen staan op voorraad. Geen weken wachten: kom met een busje of aanhangwagen, betaal en neem hem gelijk mee.</p>
-            <ul class="mt-8 space-y-3 border-t border-lijn pt-7 text-wit/85">
-              <li class="flex gap-3"><Icoon naam="vink" class="mt-1 h-5 w-5 flex-none text-merk-licht" />Op voorraad en direct leverbaar</li>
-              <li class="flex gap-3"><Icoon naam="vink" class="mt-1 h-5 w-5 flex-none text-merk-licht" />Liever thuis? Dan bezorgen we het</li>
-              <li class="flex gap-3"><Icoon naam="vink" class="mt-1 h-5 w-5 flex-none text-merk-licht" />Leder, stof en microleer</li>
-            </ul>
-            <a href={vraag('een bank die ik direct mee kan nemen')} class="knop knop-wit mt-8 self-start whitespace-normal text-center lg:mt-auto"><Icoon naam="wa" />Wat staat er op voorraad?</a>
-          </article>
-
-          <article class="rijs overflow-hidden rounded-[12px] border border-lijn bg-inkt-2 lg:col-span-7" style="--d:.08s">
-            <Image src={maatwerk} alt="Witte U-vormige bank in de showroom, met glazen salontafel" widths={[600, 900, 1024]} sizes="(min-width: 1024px) 56vw, 100vw" quality={72} class="aspect-[16/9] w-full object-cover" />
-            <div class="p-7 sm:p-9">
-              <div class="flex items-baseline gap-5">
-                <span class="stap-nr num text-merk-licht" aria-hidden="true">B</span>
-                <h3 class="text-3xl">Op maat</h3>
-              </div>
-              <p class="mt-4 text-lg leading-relaxed text-wit/85">Uit de vaste collectie maken we banken op de centimeter in de gewenste maat, en uiteraard ook op kleur.</p>
-              <ul class="mt-7 grid gap-3 border-t border-lijn pt-7 text-wit/85 sm:grid-cols-2">
-                {opMaat.map((t) => <li class="flex gap-3"><Icoon naam="vink" class="mt-1 h-5 w-5 flex-none text-merk-licht" />{t}</li>)}
+      </div>
+      <ul class="veeg relative z-10 -mt-28 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 md:mx-auto md:-mt-32 md:grid md:max-w-[80rem] md:px-10 md:grid-cols-2 md:gap-5 md:overflow-visible md:pb-0 lg:gap-6" data-veeg>
+        {keuzes.map((k, i) => (
+          <li class="w-[85%] flex-none snap-center md:w-auto">
+            <article class="maat-kaart kaart relative flex h-full flex-col p-6 shadow-[0_18px_40px_#22222226] md:p-8">
+              <span class="maat-nr absolute right-6 top-6 font-kop text-[3rem] font-bold leading-none text-linnen-2 md:right-8 md:top-7" aria-hidden="true">{`0${i + 1}`}</span>
+              <h3 class="text-3xl">{k.t}</h3>
+              <p class="mt-3 text-steen md:text-lg">{k.d}</p>
+              <ul class="mb-6 mt-5 space-y-2.5 border-t border-lijn-licht pt-5">
+                {k.punten.map((t) => <li class="flex gap-3"><Icoon naam="vink" class="mt-1 h-5 w-5 flex-none text-merk" />{t}</li>)}
               </ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4b. Meenemen, bezorgen en ophaalservice -->
-    <section id="service" class="bg-linnen-2 py-24 md:py-32" aria-labelledby="t-service">
-      <div class="wrap grid grid-cols-1 gap-y-12 lg:grid-cols-12 lg:gap-x-14">
-        <div class="min-w-0 lg:col-span-5">
-          <p class="rijs eyebrow">Bezorgen en ophaalservice</p>
-          <h2 id="t-service" class="rijs mt-5 text-4xl">Geen vervoer? Wij halen u op.</h2>
-          <p class="rijs mt-6 max-w-md text-lg text-steen" style="--d:.05s">Woont u binnen {site.ophaalKm} km van de winkel en heeft u geen vervoer? Dan halen we u thuis op, zodat u rustig in de showroom kunt rondkijken. Uw nieuwe meubels neemt u direct mee of we bezorgen ze bij u thuis.</p>
-          <div class="rijs mt-9" style="--d:.1s">
-            <p class="font-bold">Wij halen u op in onder andere</p>
-            <ul class="mt-4 flex flex-wrap gap-2.5">
-              {site.buurt.map((t) => <li class="chip">{t}</li>)}
-            </ul>
-          </div>
-        </div>
-        <div class="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
-          {service.map((k, i) => (
-            <article class="rijs kaart flex flex-col p-7 sm:p-8" style={`--d:${i * 0.06}s`}>
-              <span class="grid h-12 w-12 place-items-center rounded-full bg-linnen text-merk"><Icoon naam={k.icoon} class="h-6 w-6" /></span>
-              <h3 class="mt-6 text-[1.9rem]">{k.t}</h3>
-              <p class="mt-3 text-steen">{k.d}</p>
+              <a href={k.href} class={`knop mt-auto w-full px-3 text-[.98rem] md:w-auto md:self-start md:px-6 md:text-[1.05rem] ${i === 0 ? 'knop-merk' : 'knop-inkt'}`}><Icoon naam="wa" />{k.cta}</a>
             </article>
-          ))}
-          <article class="rijs flex flex-col gap-8 rounded-[12px] bg-merk p-7 text-wit sm:col-span-2 sm:p-9 xl:flex-row xl:items-center xl:justify-between" style="--d:.12s">
-            <div class="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-              <p class="num flex-none font-kop text-[clamp(3.4rem,5vw+1.6rem,5.6rem)] font-black leading-none tracking-[-.01em]">{site.ophaalKm}<span class="ml-1 text-[.42em] tracking-[-.01em]">km</span></p>
-              <div class="min-w-0">
-                <h3 class="flex items-center gap-2.5 text-[1.9rem]"><Icoon naam="bus" class="h-6 w-6 flex-none" />Ophaalservice</h3>
-                <p class="mt-2 max-w-sm text-wit/90">Wij halen u thuis op, binnen {site.ophaalKm} km van de winkel. Bel of app even, dan spreken we een moment af.</p>
-              </div>
-            </div>
-            <a href={waMet('Hallo Het Handelshuis, ik wil graag gebruikmaken van de ophaalservice.')} class="knop knop-inkt shrink-0 self-start xl:self-center"><Icoon naam="wa" />Afspreken</a>
-          </article>
-          <!-- Service aan huis: uit hun eigen Facebook-bericht "Het Handelshuis nieuws: service aan huis" -->
-          <article class="rijs flex flex-col gap-6 rounded-[12px] bg-inkt p-7 text-wit sm:col-span-2 sm:p-9 xl:flex-row xl:items-center xl:justify-between" style="--d:.18s">
-            <div class="min-w-0">
-              <h3 class="flex items-center gap-2.5 text-[1.9rem]"><Icoon naam="huis" class="h-6 w-6 flex-none text-merk-licht" />Service aan huis</h3>
-              <p class="mt-2 max-w-xl text-mist">Niet goed ter been of kunt u niet van huis? Dan komen we bij u thuis langs met diverse modellen sta-op stoelen. We demonstreren ze en u kunt ze meteen uittesten.</p>
-            </div>
-            <a href={url('sta-op-stoelen/#aan-huis')} class="knop knop-wit shrink-0 self-start xl:self-center">Meer hierover<Icoon naam="pijl" /></a>
-          </article>
-        </div>
-      </div>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-1 flex items-center justify-center gap-2 md:hidden" aria-hidden="true" data-stippen>
+        {keuzes.map((_, i) => <span class={`h-2 rounded-full transition-all duration-300 ${i === 0 ? 'w-6 bg-merk' : 'w-2 bg-linnen-3'}`}></span>)}
+      </p>
     </section>
 
-    <!-- 5. Showroom: eigen foto's uit de winkel -->
-    <section id="showroom" class="py-24 md:py-32" aria-labelledby="t-show">
-      <div class="wrap">
-        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div class="rijs lg:col-span-7">
-            <p class="eyebrow">Showroom</p>
-            <h2 id="t-show" class="mt-5 text-4xl">Kom kijken. De koffie staat klaar.</h2>
-          </div>
-          <p class="rijs max-w-md text-lg text-steen lg:col-span-5 lg:col-start-8" style="--d:.05s">1500 m² met hoekbanken en bankstellen, en een eigen hoek met relaxstoelen, sta-op stoelen en moderne fauteuils. U bent van harte welkom.</p>
-        </div>
-        <div class="mt-12 grid gap-4 md:grid-cols-12 lg:mt-16 lg:gap-5">
-          <figure class="rijs md:col-span-7 md:row-span-2">
-            <Image src={sRelax} alt="Relaxstoelen in blauw, grijs en rood rond een salontafel voor de bakstenen wand" widths={[600, 900, 1024]} sizes="(min-width: 768px) 58vw, 100vw" quality={72} class="h-full min-h-[18rem] w-full rounded-[12px] object-cover" />
-          </figure>
-          <figure class="rijs md:col-span-5" style="--d:.06s">
-            <Image src={sTafels} alt="Boomstam eettafels met eetkamerstoelen" widths={[480, 720, 1024]} sizes="(min-width: 768px) 40vw, 100vw" quality={72} class="aspect-[4/3] w-full rounded-[12px] object-cover" />
-          </figure>
-          <figure class="rijs md:col-span-5" style="--d:.1s">
-            <Image src={sLeer} alt="Zwarte leren hoekbank met mango houten bijzettafels" widths={[480, 720, 1024]} sizes="(min-width: 768px) 40vw, 100vw" quality={72} class="aspect-[4/3] w-full rounded-[12px] object-cover" />
-          </figure>
-        </div>
-        <div class="mt-4 grid gap-4 md:grid-cols-12 lg:mt-5 lg:gap-5">
-          <figure class="rijs md:col-span-5">
-            <Image src={sFauteuil} alt="Draaistoelen in groene en beige stof op een rij in de showroom" widths={[480, 720, 1024]} sizes="(min-width: 768px) 40vw, 100vw" quality={72} class="aspect-[4/3] w-full rounded-[12px] object-cover" />
-          </figure>
-          <div class="rijs flex flex-col justify-between gap-8 rounded-[12px] bg-inkt p-7 text-wit sm:p-9 md:col-span-7" style="--d:.06s">
-            <div>
-              <p class="font-kop text-3xl font-black leading-none tracking-[-.01em]">Dinsdag t/m vrijdag<br /><span class="text-merk-licht">{site.open.tekst}</span></p>
-              <p class="mt-5 text-mist">Zaterdag {site.open.tekstZa}. Zondag en maandag gesloten.<br />{site.straat}, {site.plaats}.</p>
-            </div>
-            <div class="flex flex-wrap gap-3">
-              <a href={site.route} class="knop knop-merk"><Icoon naam="pin" />Route plannen</a>
-              <a href={site.telHref} class="knop knop-wit num"><Icoon naam="tel" />{site.tel}</a>
-            </div>
-          </div>
-        </div>
-      </div>
+    <!-- 4b. Ophaalservice en bezorgen: kleine rode strook (src/components/Ophaalstrook.astro) -->
+    <section id="service" class="py-9 md:py-12" aria-label="Ophaalservice en bezorgen">
+      <Ophaalstrook class="wrap" />
     </section>
 
-    <!-- 6. Werkwijze -->
-    <section class="bg-merk py-24 text-wit md:py-32" aria-labelledby="t-werk">
-      <div class="wrap">
-        <div class="rijs max-w-2xl">
-          <p class="eyebrow eyebrow-wit">Zo werkt het</p>
-          <h2 id="t-werk" class="mt-5 text-4xl">Van zoeken tot zitten.</h2>
-        </div>
-        <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-6">
-          {stappen.map(([t, d], i) => (
-            <li class="rijs flex flex-col border-t-2 border-wit pt-7" style={`--d:${i * 0.06}s`}>
-              <span class="stap-nr num text-wit" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h3 class="mt-6 text-2xl">{t}</h3>
-              <p class="mt-3 text-wit/90">{d}</p>
-            </li>
-          ))}
-        </ol>
+    <!-- 5. Showroom: zie src/components/Showroom.astro -->
+    <Showroom />
+
+    <!-- 6. Zo werkt het: tijdlijn met vier stappen. Op mobiel staan de stappen naast elkaar en veeg je van links naar rechts. -->
+    <section id="werkwijze" class="py-10 md:py-14" aria-labelledby="t-werk">
+      <div class="wrap flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+        <h2 id="t-werk" class="rijs text-[2.1rem] md:text-[2.8rem]">Van zoeken tot zitten.</h2>
+        <p class="rijs text-steen">In vier stappen aan uw nieuwe meubels.</p>
       </div>
-    </section>
-
-    <!-- 7. Wow: meubel zoeken met plattegrond op schaal, eindigt in een vooraf ingevuld WhatsApp-bericht -->
-    <section id="zoeken" class="bg-inkt py-24 text-wit md:py-32" aria-labelledby="t-zoeken">
-      <div class="wrap">
-        <div class="grid gap-y-6 lg:grid-cols-12 lg:gap-x-12">
-          <div class="rijs lg:col-span-7">
-            <p class="eyebrow eyebrow-licht">Meubel zoeken</p>
-            <h2 id="t-zoeken" class="mt-5 text-4xl">Past hij bij u thuis?</h2>
-          </div>
-          <p class="rijs max-w-md text-lg text-mist lg:col-span-5 lg:col-start-8 lg:self-end" style="--d:.1s">Kies wat u zoekt, vul de maat en uw muur in en zie het op schaal. Uw vraag staat daarna klaar in WhatsApp.</p>
-        </div>
-
-        <form class="mt-12 grid gap-x-12 gap-y-12 md:mt-16 lg:grid-cols-12" data-zoek data-soorten={JSON.stringify(soorten)}>
-          <div class="space-y-9 lg:col-span-7">
-            <fieldset>
-              <legend class="veld-label">Wat zoekt u?</legend>
-              <div class="flex flex-wrap gap-2.5">
-                {soorten.map((s, i) => <label class="keuze"><input type="radio" name="soort" value={s.id} checked={i === 0} />{s.id}</label>)}
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend class="veld-label">Materiaal</legend>
-              <div class="flex flex-wrap gap-2.5">
-                {materialen.map((m, i) => <label class="keuze"><input type="radio" name="materiaal" value={m} checked={i === 0} />{m}</label>)}
-              </div>
-            </fieldset>
-            <div class="grid gap-7 sm:grid-cols-3">
-              <div>
-                <label for="maat-a" class="veld-label" data-la>Lange kant (cm)</label>
-                <input id="maat-a" name="a" class="veld num" inputmode="numeric" value="290" />
-              </div>
-              <div>
-                <label for="maat-b" class="veld-label" data-lb>Korte kant (cm)</label>
-                <input id="maat-b" name="b" class="veld num" inputmode="numeric" value="220" />
-              </div>
-              <div>
-                <label for="muur" class="veld-label">Uw muur (cm)</label>
-                <input id="muur" name="muur" class="veld num" inputmode="numeric" value="340" />
-              </div>
-            </div>
-            <div class="grid gap-7 sm:grid-cols-2">
-              <fieldset>
-                <legend class="veld-label">Liefst</legend>
-                <div class="flex flex-wrap gap-2.5">
-                  {voorkeur.map((r, i) => <label class="keuze"><input type="radio" name="voorkeur" value={r} checked={i === 2} />{r}</label>)}
-                </div>
-              </fieldset>
-              <div>
-                <label for="kleur" class="veld-label">Kleur (mag ook later)</label>
-                <input id="kleur" name="kleur" class="veld" placeholder="bv. cognac of antraciet" />
-              </div>
-            </div>
-            <label class="keuze"><input type="checkbox" name="kijken" value="ja" checked />Ik kom graag kijken in de showroom</label>
-          </div>
-
-          <div class="lg:col-span-5">
-            <div class="lg:sticky lg:top-8">
-              <div class="plat p-4" data-plat role="img" aria-label="Plattegrond op schaal van het meubel langs uw muur">
-                <svg data-svg class="block h-auto w-full" viewBox="0 0 400 300" aria-hidden="true"></svg>
-              </div>
-              <p class="mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs text-mist"><span>Bovenaanzicht op schaal, hokjes van 50 cm</span><span data-past class="font-bold text-wit"></span></p>
-              <p class="veld-label mt-8">Uw bericht</p>
-              <p class="min-h-[7.5rem] whitespace-pre-line rounded-[10px] border-l-4 border-merk bg-inkt-2 px-5 py-4 text-[.98rem] leading-relaxed text-wit/90" data-voorbeeld aria-live="polite"></p>
-              <a href={waHoi} class="knop knop-merk mt-5 w-full" data-verstuur target="_blank" rel="noopener"><Icoon naam="wa" />Versturen via WhatsApp</a>
-              <p class="mt-3 text-center text-xs text-mist">Stuur in WhatsApp gerust een foto van de ruimte mee.</p>
-            </div>
-          </div>
-        </form>
-      </div>
+      <ol class="tijdlijn veeg mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 md:mx-auto md:mt-9 md:grid md:max-w-[80rem] md:grid-cols-4 md:gap-x-8 md:overflow-visible md:px-10 md:pb-0" data-veeg>
+        {stappen.map(([t, d], i) => (
+          <li class="tijdlijn-stap w-[80%] flex-none snap-center md:w-auto">
+            <span class="tijdlijn-bol relative z-10 grid h-11 w-11 place-items-center rounded-full bg-merk font-kop text-[1.3rem] font-bold leading-none text-wit">{i + 1}</span>
+            <h3 class="mt-4 text-2xl md:mt-5">{t}</h3>
+            <p class="mt-2 text-steen">{d}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-1 flex items-center justify-center gap-2 md:hidden" aria-hidden="true" data-stippen>
+        {stappen.map((_, i) => <span class={`h-2 rounded-full transition-all duration-300 ${i === 0 ? 'w-6 bg-merk' : 'w-2 bg-linnen-3'}`}></span>)}
+      </p>
     </section>
 
     <!-- 8. Reviews -->
-    <section id="reviews" class="py-24 md:py-32" aria-labelledby="t-rev">
+    <section id="reviews" class="bg-inkt py-12 text-wit md:py-16" aria-labelledby="t-rev">
       <div class="wrap">
         <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div class="rijs lg:col-span-7">
-            <p class="eyebrow">Reviews</p>
+            <p class="eyebrow eyebrow-licht">Reviews</p>
             <h2 id="t-rev" class="mt-5 text-4xl">Wat klanten zeggen.</h2>
           </div>
           <a href={site.reviews} target="_blank" rel="noopener" class="rijs kaart flex items-center gap-4 self-start px-5 py-4 text-inkt no-underline transition-shadow hover:shadow-md lg:col-span-4 lg:col-start-9 lg:justify-self-end" style="--d:.06s">
@@ -444,8 +238,8 @@ const service = [
         </ul>
       </div>
       <div class="wrap">
-        <div class="rijs mt-10 flex flex-col gap-5 border-t border-lijn-licht pt-9 md:flex-row md:items-center md:justify-between">
-          <p class="max-w-md text-steen"><b class="text-inkt">Volg Het Handelshuis.</b> Nieuwe modellen en acties ziet u op Facebook en Instagram.</p>
+        <div class="rijs mt-10 flex flex-col gap-5 border-t border-lijn pt-9 md:flex-row md:items-center md:justify-between">
+          <p class="max-w-md text-mist"><b class="text-wit">Volg Het Handelshuis.</b> Nieuwe modellen en acties ziet u op Facebook en Instagram.</p>
           <div class="flex flex-wrap gap-3">
             <a href={site.reviews} target="_blank" rel="noopener" class="knop knop-rand"><Icoon naam="g" />Alle reviews</a>
             <a href={site.facebook} target="_blank" rel="noopener" class="knop knop-rand"><Icoon naam="fb" />Facebook</a>
@@ -455,83 +249,35 @@ const service = [
       </div>
     </section>
 
-    <!-- 8b. Veelgestelde vragen (zichtbaar, ook als FAQPage in de JSON-LD) -->
-    <section id="vragen" class="border-t border-lijn-licht bg-linnen-2 py-24 md:py-32" aria-labelledby="t-faq">
-      <div class="wrap grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-x-14">
-        <div class="min-w-0 lg:col-span-5">
-          <p class="rijs eyebrow">Veelgestelde vragen</p>
-          <h2 id="t-faq" class="rijs mt-5 text-4xl">Goed om te weten.</h2>
-          <p class="rijs mt-6 max-w-sm text-lg text-steen" style="--d:.05s">Staat uw vraag er niet bij? Bel of app, dan hoort u het meteen.</p>
-          <div class="rijs mt-8 flex flex-wrap gap-3" style="--d:.1s">
-            <a href={waHoi} class="knop knop-merk"><Icoon naam="wa" />WhatsApp</a>
-            <a href={site.telHref} class="knop knop-rand num"><Icoon naam="tel" />{site.tel}</a>
-          </div>
-        </div>
-        <div class="rijs min-w-0 lg:col-span-7" style="--d:.06s">
-          {faq.map((f, i) => (
-            <details class="vraag group border-b border-linnen-3 first:border-t" open={i === 0}>
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6">
-                <h3 class="text-[1.3rem] sm:text-[1.45rem]">{f.q}</h3>
-                <span class="grid h-10 w-10 flex-none place-items-center rounded-full border border-linnen-3 bg-wit text-merk transition-transform duration-300 group-open:rotate-45"><Icoon naam="plus" class="h-5 w-5" /></span>
-              </summary>
-              <p class="max-w-2xl pb-7 pr-14 text-steen">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+    <!-- 8b. Veelgestelde vragen als gesprek (src/components/Gesprek.astro). Alle negen staan op /veelgestelde-vragen/. -->
+    <Gesprek vragen={gesprekVragen} toon={3} lead="De meeste vragen krijgen we via WhatsApp. Hier zijn er drie; de rest beantwoorden we graag persoonlijk." />
 
-    <!-- 9. Openingstijden en contact -->
-    <section id="contact" class="border-t border-lijn-licht bg-linnen py-24 md:py-32" aria-labelledby="t-contact">
-      <div class="wrap grid gap-y-12 lg:grid-cols-12 lg:gap-x-14">
-        <div class="min-w-0 lg:col-span-6">
-          <p class="rijs eyebrow">Contact</p>
-          <h2 id="t-contact" class="rijs mt-5 text-3xl sm:text-4xl">Kom langs in {site.plaats}.</h2>
-          <p class="rijs mt-8"><a href={site.telHref} class="num font-kop text-[clamp(2.1rem,4.6vw,3.8rem)] font-black leading-none tracking-[-.01em] text-inkt no-underline transition-colors hover:text-merk">{site.tel}</a></p>
-          <p class="rijs mt-3 text-steen">Bellen of WhatsApp, voor vragen over een meubel of wat er op voorraad staat.</p>
-          <div class="rijs mt-8 flex flex-wrap gap-3" style="--d:.08s">
-            <a href={waHoi} class="knop knop-merk"><Icoon naam="wa" />WhatsApp</a>
-            <a href={site.route} class="knop knop-rand"><Icoon naam="pin" />Route plannen</a>
-          </div>
-          <p class="rijs mt-8 flex items-center gap-4" style="--d:.1s"><Icoon naam="mail" class="h-5 w-5 flex-none text-merk" /><a href={`mailto:${site.email}`} class="link break-all">{site.email}</a></p>
-          <div class="rijs mt-6 flex items-start gap-4" style="--d:.12s">
-            <Icoon naam="pin" class="mt-1 h-5 w-5 flex-none text-merk" />
-            <p><b class="font-bold">{site.naam}</b><br /><span class="text-steen">{site.straat}<br />{site.postcode} {site.plaats}</span></p>
-          </div>
-          <p class="rijs mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm" style="--d:.14s">
-            <a href={url('contact/')} class="link">Contact en route</a><a href={site.facebook} class="link">Facebook</a><a href={site.instagram} class="link">Instagram</a><a href={site.reviews} class="link">Reviews op Google</a><a href={site.marktplaats} class="link">Aanbod op Marktplaats</a>
-          </p>
-        </div>
-        <div class="rijs min-w-0 lg:col-span-6" style="--d:.08s">
-          <div class="kaart overflow-hidden">
-            <div class="flex items-center justify-between gap-4 border-b border-lijn-licht px-4 py-5 sm:px-6">
-              <p class="font-kop text-xl font-black tracking-[-.01em]">Openingstijden</p>
-              <p class="flex items-center gap-2 text-sm font-bold" data-status-kort><span class="h-2.5 w-2.5 rounded-full bg-linnen-3" data-stip></span><span>Openingstijden</span></p>
+    <!-- 9. Contact als visitekaartje: links het logo op antraciet, rechts de gegevens en de knoppen. Dit is het slot van de pagina. -->
+    <section id="contact" class="visite relative isolate overflow-hidden bg-inkt py-10 md:py-16" aria-labelledby="t-contact">
+      <Image src={cHoekFoto} alt="Lichte hoekbank met longchair in de showroom" widths={[720, 1024, 1400]} sizes="100vw" quality={66} class="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <span class="absolute inset-0 -z-10 bg-[#222222cc]" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="rijs kaart mx-auto grid max-w-4xl grid-cols-1 overflow-hidden border-0 shadow-[0_18px_40px_#22222240] md:grid-cols-12">
+          <div class="visite-links flex flex-col justify-between gap-6 bg-inkt p-6 text-wit md:col-span-5 md:gap-8 md:p-9">
+            <Merk opDonker />
+            <div>
+              <h2 id="t-contact" class="text-[1.9rem]">Tot ziens in {site.plaats}.</h2>
+              <p class="mt-2 text-mist">De koffie staat klaar.</p>
             </div>
-            <table class="w-full text-left">
-              <tbody>
-                {dagen.map((d, i) => {
-                  const dag = (i + 1) % 7;
-                  const open = site.open.dagen.includes(dag);
-                  return (
-                    <tr class="border-b border-lijn-licht last:border-0" data-dag={dag}>
-                      <th scope="row" class="py-3.5 pl-4 pr-2 font-medium sm:px-6">{d}</th>
-                      <td class={`num py-3.5 pl-2 pr-4 text-right sm:px-6 ${open ? '' : 'text-steen'}`}>{tijdVan(dag)}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+          </div>
+          <div class="visite-rechts p-6 md:col-span-7 md:p-9">
+            <dl class="space-y-3.5 md:space-y-4">
+              <div class="flex items-start gap-4"><Icoon naam="tel" class="mt-1 h-5 w-5 flex-none text-merk" /><div><dt class="text-sm text-steen">Bellen of WhatsApp</dt><dd><a href={site.telHref} class="num font-kop text-[1.9rem] font-bold leading-none text-inkt no-underline transition-colors hover:text-merk">{site.tel}</a></dd></div></div>
+              <div class="flex items-start gap-4"><Icoon naam="pin" class="mt-1 h-5 w-5 flex-none text-merk" /><div><dt class="text-sm text-steen">Adres</dt><dd class="font-bold">{site.straat}, {site.postcode} {site.plaats}</dd></div></div>
+              <div class="flex items-start gap-4"><Icoon naam="klok" class="mt-1 h-5 w-5 flex-none text-merk" /><div><dt class="text-sm text-steen">Open</dt><dd class="font-bold">{site.open.kort}</dd></div></div>
+              <div class="flex items-start gap-4"><Icoon naam="mail" class="mt-1 h-5 w-5 flex-none text-merk" /><div><dt class="text-sm text-steen">E-mail</dt><dd><a href={`mailto:${site.email}`} class="link break-all font-bold">{site.email}</a></dd></div></div>
+            </dl>
+            <div class="mt-6 flex flex-wrap gap-3 md:mt-7">
+              <a href={waHoi} class="knop knop-merk"><Icoon naam="wa" />WhatsApp</a>
+              <a href={site.route} class="knop knop-rand"><Icoon naam="pin" />Route plannen</a>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 10. Slotbalk -->
-    <section class="bg-merk text-wit" aria-label="Meubel zoeken">
-      <div class="wrap flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-center md:py-14">
-        <p class="font-kop text-3xl font-black leading-none tracking-[-.01em]">Op zoek naar een nieuwe bank?</p>
-        <a href="#zoeken" class="knop knop-inkt shrink-0">Meubel zoeken<Icoon naam="pijl" /></a>
       </div>
     </section>
   </main>
@@ -562,60 +308,4 @@ const service = [
   stippen.forEach((e) => { e.style.background = open ? '#2f9e5b' : '#c9c6c1'; });
   document.querySelectorAll('[data-status-altijd]').forEach((e) => { e.textContent = t; });
 
-  // Meubel zoeken
-  type Soort = { id: string; a: number; b: number; la: string; lb: string };
-  const f = document.querySelector<HTMLFormElement>('[data-zoek]');
-  const vb = document.querySelector<HTMLElement>('[data-voorbeeld]');
-  const knop = document.querySelector<HTMLAnchorElement>('[data-verstuur]');
-  const svg = document.querySelector<SVGSVGElement>('[data-svg]');
-  const plat = document.querySelector<HTMLElement>('[data-plat]');
-  const past = document.querySelector<HTMLElement>('[data-past]');
-  if (f && vb && knop && svg && plat) {
-    const soorten = JSON.parse(f.dataset.soorten || '[]') as Soort[];
-    const ia = f.querySelector<HTMLInputElement>('#maat-a')!;
-    const ib = f.querySelector<HTMLInputElement>('#maat-b')!;
-    const la = f.querySelector<HTMLElement>('[data-la]')!;
-    const lb = f.querySelector<HTMLElement>('[data-lb]')!;
-    const getal = (v: FormDataEntryValue | null, d: number) => { const n = parseInt(String(v || '').replace(/\D/g, ''), 10); return n > 0 && n < 2000 ? n : d; };
-    let vorige = '';
-    const zet = () => {
-      const d = new FormData(f);
-      const soort = soorten.find((x) => x.id === d.get('soort')) || soorten[0];
-      if (soort.id !== vorige) { ia.value = String(soort.a); ib.value = String(soort.b); la.textContent = `${soort.la} (cm)`; lb.textContent = `${soort.lb} (cm)`; vorige = soort.id; }
-      const a = getal(d.get('a'), soort.a), b = getal(d.get('b'), soort.b), muur = getal(d.get('muur'), 340);
-      // Tekening in cm. Muur bovenaan, meubel ertegenaan.
-      const pad = 40, W = Math.max(muur, a) + pad * 2, H = b + pad * 2 + 30;
-      const diepte = soort.id === 'Hoekbank' ? 95 : b;
-      const x0 = pad, y0 = pad + 20;
-      let vorm = '';
-      if (soort.id === 'Hoekbank') vorm = `<path d="M${x0} ${y0}h${a}v${diepte}h-${a - diepte}v${b - diepte}h-${diepte}z" />`;
-      else if (soort.id === 'Eettafel') vorm = `<rect x="${x0}" y="${y0 + 40}" width="${a}" height="${b}" rx="${Math.min(a, b) / 2}" />`;
-      else vorm = `<rect x="${x0}" y="${y0}" width="${a}" height="${b}" rx="8" />`;
-      const hEind = soort.id === 'Eettafel' ? H + 40 : H;
-      svg.setAttribute('viewBox', `0 0 ${W} ${hEind}`);
-      const fs = Math.max(W, hEind) / 22;
-      svg.innerHTML = `
-        <line x1="${x0}" y1="${pad}" x2="${x0 + muur}" y2="${pad}" stroke="#c2c0bc" stroke-width="6" stroke-linecap="round" />
-        <text x="${x0 + muur / 2}" y="${pad - 10}" fill="#c2c0bc" font-size="${fs * .8}" text-anchor="middle" font-family="Public Sans, sans-serif">muur ${muur} cm</text>
-        <g fill="#ff6a5c33" stroke="#ff6a5c" stroke-width="3">${vorm}</g>
-        <text x="${x0 + a / 2}" y="${(soort.id === 'Eettafel' ? y0 + 40 : y0) + Math.min(diepte, b) / 2 + fs * .35}" fill="#ffffff" font-size="${fs}" font-weight="700" text-anchor="middle" font-family="Public Sans, sans-serif">${a} x ${b}</text>`;
-      plat.style.backgroundSize = `${(50 / W) * 100}% ${(50 / hEind) * 100}%`;
-      if (past) past.textContent = a <= muur ? `Past langs de muur, ${muur - a} cm over` : `${a - muur} cm langer dan de muur`;
-      const mat = String(d.get('materiaal'));
-      const kleur = String(d.get('kleur') || '').trim();
-      const vk = String(d.get('voorkeur'));
-      const r = [`Hallo Het Handelshuis, ik zoek een ${soort.id.toLowerCase()}.`];
-      r.push(`Materiaal: ${mat.toLowerCase()}${kleur ? `, kleur: ${kleur}` : ''}.`);
-      r.push(`Maat: ongeveer ${a} x ${b} cm, mijn muur is ${muur} cm.`);
-      if (vk === 'Direct mee') r.push('Liefst iets wat op voorraad staat en direct mee kan.');
-      if (vk === 'Op maat') r.push('Ik denk aan een meubel op maat.');
-      if (d.get('kijken')) r.push('Ik kom graag kijken in de showroom.');
-      const tekst = r.join('\n');
-      vb.textContent = tekst;
-      knop.href = `${site.wa}?text=${encodeURIComponent(tekst)}`;
-    };
-    f.addEventListener('input', zet); f.addEventListener('change', zet);
-    f.addEventListener('submit', (e) => e.preventDefault());
-    zet();
-  }
 </script>

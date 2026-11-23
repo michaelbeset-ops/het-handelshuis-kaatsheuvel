@@ -1,0 +1,63 @@
+---
+// Alle veelgestelde vragen, in drie onderwerpen. Zelfde stijl als de rest: fotohero, per onderwerp een gesprek
+// (afwisselend licht en donker; op mobiel een compacte chat met vragen om te kiezen), rood slot.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Kop from '../components/Kop.astro';
+import Voet from '../components/Voet.astro';
+import Icoon from '../components/Icoon.astro';
+import Gesprek from '../components/Gesprek.astro';
+import { site, faq, url, waHoi } from '../data/site';
+import { breadcrumbNode, faqNode } from '../lib/schema';
+import sRelax from '../assets/s-relax.jpg';
+
+const groepen = [
+  { id: 'bezoek', t: 'Bezoek', lead: 'Openingstijden, adres en de regio.', v: [faq[0], faq[1], faq[8]] },
+  { id: 'meenemen', t: 'Meenemen en bezorgen', lead: 'Direct mee, thuisbezorgd of opgehaald worden.', v: [faq[2], faq[3], faq[4]] },
+  { id: 'aanbod', t: 'Aanbod en maatwerk', lead: 'Wat er staat en wat we op maat maken.', v: [faq[5], faq[6], faq[7]] },
+];
+---
+<Base
+  fullTitle
+  title="Veelgestelde vragen | Het Handelshuis Kaatsheuvel"
+  description="Openingstijden, direct meenemen, thuisbezorgen, de ophaalservice en banken op maat. De meest gestelde vragen aan Het Handelshuis in Kaatsheuvel."
+  schema={[breadcrumbNode([{ name: 'Home', path: '/' }, { name: 'Veelgestelde vragen', path: '/veelgestelde-vragen/' }]), faqNode(faq)]}
+>
+  <Kop thuis={false} />
+  <main id="inhoud">
+    <!-- 1. Hero met foto en snelle sprongen naar de drie onderwerpen -->
+    <section class="relative isolate overflow-hidden bg-inkt pb-10 pt-6 text-wit md:pb-16 md:pt-8">
+      <Image src={sRelax} alt="Relaxstoelen in blauw, grijs en rood rond een salontafel voor de bakstenen wand" widths={[720, 1024, 1400]} sizes="100vw" quality={72} loading="eager" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <span class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#222222f0_0%,#222222b8_55%,#22222266_100%)]" aria-hidden="true"></span>
+      <div class="wrap">
+        <nav aria-label="Kruimelpad" class="text-sm text-wit/80">
+          <a href={url('')} class="text-wit/80 underline underline-offset-4 hover:text-wit">Home</a><span class="mx-2" aria-hidden="true">/</span><span>Veelgestelde vragen</span>
+        </nav>
+        <div class="mt-8 max-w-2xl md:mt-14">
+          <p class="eyebrow eyebrow-licht">Veelgestelde vragen</p>
+          <h1 class="mt-4 text-4xl">Goed om te weten.</h1>
+          <p class="mt-5 max-w-xl text-lg text-wit/90">Negen vragen die we vaak krijgen. Staat die van u er niet bij, dan beantwoorden we hem graag persoonlijk.</p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href={waHoi} class="knop knop-merk"><Icoon naam="wa" />Stel uw vraag</a>
+            <a href={site.telHref} class="knop knop-wit num"><Icoon naam="tel" />{site.tel}</a>
+          </div>
+          <ul class="mt-7 flex flex-wrap gap-2">
+            {groepen.map((g) => <li><a href={`#${g.id}`} class="chip chip-donker transition-colors hover:border-wit">{g.t}</a></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Per onderwerp een gesprek -->
+    {groepen.map((g, i) => <Gesprek id={g.id} vragen={g.v} toon={3} kop={`${g.t}.`} lead={g.lead} donker={i === 1} alle={false} />)}
+
+    <!-- 3. Rood slot -->
+    <section class="bg-merk py-10 text-wit md:py-12" aria-label="Langskomen">
+      <div class="wrap flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
+        <p class="font-kop text-[1.9rem] font-bold leading-none md:text-[2.3rem]">Liever even langskomen?</p>
+        <a href={url('contact/')} class="knop knop-inkt shrink-0">Contact en route<Icoon naam="pijl" /></a>
+      </div>
+    </section>
+  </main>
+  <Voet />
+</Base>

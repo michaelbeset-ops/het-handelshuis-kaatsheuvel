@@ -1,5 +1,5 @@
 import { chromium } from 'playwright'; import sharp from 'sharp';
-const U = 'http://localhost:4510/sitefront/het-handelshuis-kaatsheuvel/';
+const U = 'http://localhost:4510/';
 let b; try { b = await chromium.launch(); } catch { b = await chromium.launch({ channel: 'chrome' }); }
 const shots = [];
 for (const w of [1440, 390]) {

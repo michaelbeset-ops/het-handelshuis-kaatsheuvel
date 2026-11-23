@@ -1,59 +1,82 @@
 ---
+// Kop in de kleuren van het logo: antraciet vlak, witte letters, rood huisje en rode knop.
+// Bovenbalk: wat een bezoeker praktisch wil weten (nu open?, adres, ophaalservice).
+// Menu: naar de pagina's zelf. Sta-op stoelen los, de andere soorten onder "Collectie".
+// Rechts: het telefoonnummer groot (veel klanten bellen liever) en de WhatsApp-knop.
 import { url, waHoi, site } from '../data/site';
+import { soorten } from '../data/soorten';
 import Icoon from './Icoon.astro';
 import Merk from './Merk.astro';
 interface Props { thuis?: boolean }
 const { thuis = true } = Astro.props;
 const h = (id: string) => (id.endsWith('/') ? url(id) : thuis ? `#${id}` : url(`#${id}`));
-const nav = [['collectie', 'Collectie'], ['sta-op-stoelen/', 'Sta-op stoelen'], ['op-maat', 'Op maat'], ['service', 'Ophaalservice'], ['reviews', 'Reviews'], ['contact', 'Contact']];
-const usp = ['1500 m² aan meubels', 'Veel op voorraad, direct mee', `Ophaalservice binnen ${site.ophaalKm} km`, 'Ook op maat en in uw kleur'];
+const link = 'text-wit no-underline transition-colors duration-200 hover:text-merk-licht';
 ---
-<!-- Kop in de kleuren van het logo: antraciet vlak, witte letters, rood huisje en rode knop -->
 <header class="relative z-40 bg-inkt">
   <div class="hidden border-b border-lijn lg:block">
     <div class="wrap flex h-11 items-center justify-between gap-6 text-[.875rem] text-wit/90">
-      <ul class="flex gap-7">
-        {usp.map((e, i) => <li class={`items-center gap-2 ${i === 3 ? 'hidden xl:flex' : 'flex'}`}><Icoon naam="vink" class="h-4 w-4 text-merk-licht" />{e}</li>)}
+      <ul class="flex items-center gap-7">
+        <li class="flex items-center gap-2.5 font-bold text-wit"><span class="h-2.5 w-2.5 rounded-full bg-mist" data-kop-stip></span><span data-kop-status>{site.open.kort}</span></li>
+        <li><a href={site.route} class="flex items-center gap-2 text-wit/90 no-underline hover:text-wit"><Icoon naam="pin" class="h-4 w-4 text-merk-licht" />{site.straat}, {site.plaats}</a></li>
+        <li class="hidden xl:block"><a href={h('service')} class="flex items-center gap-2 text-wit/90 no-underline hover:text-wit"><Icoon naam="bus" class="h-4 w-4 text-merk-licht" />Ophaalservice binnen {site.ophaalKm} km</a></li>
       </ul>
       <div class="flex items-center gap-5">
+        <a href={site.reviews} class="hidden items-center gap-1.5 text-wit/90 no-underline hover:text-wit xl:flex"><Icoon naam="ster" class="h-4 w-4 text-merk-licht" /><b class="text-wit">{site.google.score}</b> op Google</a>
         <a href={site.facebook} class="text-wit/90 transition-colors hover:text-merk-licht" aria-label="Het Handelshuis op Facebook"><Icoon naam="fb" class="h-4 w-4" /></a>
         <a href={site.instagram} class="text-wit/90 transition-colors hover:text-merk-licht" aria-label="Het Handelshuis op Instagram"><Icoon naam="insta" class="h-4 w-4" /></a>
-        <a href={site.telHref} class="num flex items-center gap-2 text-wit/90 no-underline hover:text-wit"><Icoon naam="tel" class="h-4 w-4 text-merk-licht" />{site.tel}</a>
       </div>
     </div>
   </div>
   <div class="wrap flex h-20 items-center justify-between gap-3 md:h-24 md:gap-6">
     <Merk opDonker />
     <nav aria-label="Hoofdmenu" class="hidden lg:block">
-      <ul class="flex gap-[1.15rem] whitespace-nowrap text-[1rem] font-medium xl:gap-7 xl:text-[1.02rem]">
-        {nav.map(([id, t]) => <li class={id === 'reviews' ? 'hidden xl:block' : ''}><a href={h(id)} class="text-wit no-underline transition-colors duration-200 hover:text-merk-licht">{t}</a></li>)}
+      <ul class="flex items-center gap-6 whitespace-nowrap text-[1.02rem] font-medium xl:gap-8">
+        <li><a href={url('sta-op-stoelen/')} class={link}>Sta-op stoelen</a></li>
+        <li class="group relative">
+          <a href={h('collectie')} class={`flex items-center gap-1.5 py-3 ${link}`} aria-haspopup="true">Collectie<svg viewBox="0 0 12 12" class="h-3 w-3 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg></a>
+          <ul class="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 rounded-[12px] bg-wit p-2 opacity-0 shadow-[0_18px_40px_#22222240] transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            {soorten.map((s) => <li><a href={url(`${s.slug}/`)} class="block rounded-[8px] px-3.5 py-2.5 text-inkt no-underline transition-colors hover:bg-linnen hover:text-merk">{s.naam}</a></li>)}
+          </ul>
+        </li>
+        <li><a href={h('showroom')} class={link}>Showroom</a></li>
+        <li><a href={url('contact/')} class={link}>Contact</a></li>
       </ul>
     </nav>
-    <div class="flex items-center gap-4">
-      <a href={h('zoeken')} class="knop knop-merk hidden min-h-11 px-5 md:inline-flex">Meubel zoeken</a>
+    <div class="flex items-center gap-4 xl:gap-6">
+      <a href={site.telHref} class="num hidden items-center gap-2.5 font-kop text-[1.6rem] font-bold leading-none text-wit no-underline transition-colors hover:text-merk-licht md:flex"><Icoon naam="tel" class="h-5 w-5 text-merk-licht" />{site.tel}</a>
+      <a href={waHoi} class="knop knop-merk hidden min-h-11 px-5 md:inline-flex"><Icoon naam="wa" />WhatsApp</a>
       <button type="button" class="grid h-11 w-11 place-items-center text-wit lg:hidden" aria-expanded="false" aria-controls="menu-nav" data-menu-knop>
         <span class="sr-only">Menu</span>
         <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
       </button>
     </div>
   </div>
-  <nav id="menu-nav" aria-label="Menu" class="absolute inset-x-0 top-full hidden border-t border-lijn bg-inkt shadow-[0_18px_30px_#22222266] lg:hidden" data-menu>
-    <ul class="wrap pb-8 pt-2">
-      {[...nav, ['zoeken', 'Meubel zoeken']].map(([id, t]) => <li><a href={h(id)} class="block border-b border-lijn py-4 font-kop text-3xl font-bold text-wit no-underline">{t}</a></li>)}
-      <li class="pt-6"><a href={site.telHref} class="num font-medium text-mist no-underline">{site.tel}</a></li>
-    </ul>
+  <nav id="menu-nav" aria-label="Menu" class="absolute inset-x-0 top-full hidden max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-lijn bg-inkt shadow-[0_18px_30px_#22222266] lg:hidden" data-menu>
+    <div class="wrap pb-7 pt-2">
+      <a href={url('sta-op-stoelen/')} class="block border-b border-lijn py-3.5 font-kop text-[1.9rem] font-bold text-wit no-underline">Sta-op stoelen</a>
+      <ul class="grid grid-cols-2 gap-x-5 border-b border-lijn py-3">
+        {soorten.map((s) => <li><a href={url(`${s.slug}/`)} class="block py-2 text-[1.02rem] font-medium text-wit no-underline">{s.naam}</a></li>)}
+      </ul>
+      <a href={h('showroom')} class="block border-b border-lijn py-3.5 font-kop text-[1.9rem] font-bold text-wit no-underline">Showroom</a>
+      <a href={url('contact/')} class="block border-b border-lijn py-3.5 font-kop text-[1.9rem] font-bold text-wit no-underline">Contact</a>
+      <p class="flex items-center gap-2.5 pt-5 text-sm font-bold text-wit"><span class="h-2.5 w-2.5 rounded-full bg-mist" data-kop-stip></span><span data-kop-status>{site.open.kort}</span></p>
+      <p class="mt-1.5 text-sm text-mist">{site.straat}, {site.plaats}</p>
+    </div>
   </nav>
 </header>
 
 <div class="plak hidden lg:block" data-plak aria-hidden="true">
   <div class="wrap flex h-[4.5rem] items-center justify-between gap-6">
     <Merk klein opDonker tabindex={-1} />
-    <ul class="flex gap-[1.15rem] whitespace-nowrap text-[.98rem] font-medium xl:gap-7">
-      {nav.map(([id, t]) => <li class={id === 'reviews' ? 'hidden xl:block' : ''}><a href={h(id)} tabindex="-1" class="text-wit no-underline transition-colors duration-200 hover:text-merk-licht">{t}</a></li>)}
+    <ul class="flex gap-6 whitespace-nowrap text-[.98rem] font-medium xl:gap-8">
+      <li><a href={url('sta-op-stoelen/')} tabindex="-1" class={link}>Sta-op stoelen</a></li>
+      <li><a href={h('collectie')} tabindex="-1" class={link}>Collectie</a></li>
+      <li><a href={h('showroom')} tabindex="-1" class={link}>Showroom</a></li>
+      <li><a href={url('contact/')} tabindex="-1" class={link}>Contact</a></li>
     </ul>
     <div class="flex items-center gap-5">
-      <a href={site.telHref} tabindex="-1" class="num hidden items-center gap-2 font-bold text-wit no-underline hover:text-merk-licht xl:flex"><Icoon naam="tel" class="h-4 w-4 text-merk-licht" />{site.tel}</a>
-      <a href={h('zoeken')} tabindex="-1" class="knop knop-merk min-h-10 px-5 text-[.98rem]">Meubel zoeken</a>
+      <a href={site.telHref} tabindex="-1" class="num flex items-center gap-2 font-kop text-[1.4rem] font-bold leading-none text-wit no-underline hover:text-merk-licht"><Icoon naam="tel" class="h-4 w-4 text-merk-licht" />{site.tel}</a>
+      <a href={waHoi} tabindex="-1" class="knop knop-merk min-h-10 px-5 text-[.98rem]"><Icoon naam="wa" />WhatsApp</a>
     </div>
   </div>
 </div>
@@ -64,11 +87,26 @@ const usp = ['1500 m² aan meubels', 'Veel op voorraad, direct mee', `Ophaalserv
 </div>
 
 <script>
+  import { site } from '../data/site';
+
+  // Nu open of gesloten, in de bovenbalk en in het mobiele menu.
+  const nu = new Date();
+  const dag = nu.getDay();
+  const uur = nu.getHours() + nu.getMinutes() / 60;
+  const opendag = site.open.dagen.includes(dag);
+  const tot = dag === 6 ? site.open.totZa : site.open.tot;
+  const open = opendag && uur >= site.open.van && uur < tot;
+  let tekst = `Nu gesloten. ${site.open.kort}`;
+  if (open) tekst = `Nu open, tot ${dag === 6 ? '17.00' : '17.30'} uur`;
+  else if (opendag && uur < site.open.van) tekst = 'Vandaag open vanaf 11.00 uur';
+  document.querySelectorAll<HTMLElement>('[data-kop-status]').forEach((e) => { e.textContent = tekst; });
+  document.querySelectorAll<HTMLElement>('[data-kop-stip]').forEach((e) => { e.style.background = open ? '#2f9e5b' : '#c4c4c4'; });
+
   // Vaste kop: verschijnt zodra de gewone kop uit beeld is.
   const plak = document.querySelector<HTMLElement>('[data-plak]');
   if (plak) {
     let aan = false;
-    const kijk = () => { const nu = scrollY > 520; if (nu !== aan) { aan = nu; plak.classList.toggle('is-aan', nu); } };
+    const kijk = () => { const zicht = scrollY > 520; if (zicht !== aan) { aan = zicht; plak.classList.toggle('is-aan', zicht); } };
     addEventListener('scroll', kijk, { passive: true }); kijk();
   }
   const k = document.querySelector<HTMLButtonElement>('[data-menu-knop]');

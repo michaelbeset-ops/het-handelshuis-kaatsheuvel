@@ -2,10 +2,11 @@
 import { site, url, waHoi } from '../data/site';
 import Merk from './Merk.astro';
 import Icoon from './Icoon.astro';
+import { soorten } from '../data/soorten';
 const jaar = new Date().getFullYear();
 const thuis = Astro.url.pathname.replace(/\/$/, '') === import.meta.env.BASE_URL.replace(/\/$/, '');
 const h = (id: string) => (thuis ? `#${id}` : url(`#${id}`));
-const collectie = ['Relaxstoelen', 'Hoekbanken', 'Bankstellen', 'Draaistoelen', 'Eettafels en stoelen', 'Mango houten meubels', 'Boxsprings en hoog-laag bedden'];
+
 ---
 <footer class="bg-inkt text-mist">
   <div class="wrap grid gap-x-10 gap-y-12 py-16 text-[.95rem] sm:grid-cols-2 md:py-24 lg:grid-cols-12">
@@ -22,7 +23,7 @@ const collectie = ['Relaxstoelen', 'Hoekbanken', 'Bankstellen', 'Draaistoelen', 
       <p class="font-bold text-wit">Collectie</p>
       <ul class="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 lg:grid-cols-1">
         <li><a href={url('sta-op-stoelen/')} class="no-underline transition-colors hover:text-merk-licht">Sta-op stoelen</a></li>
-        {collectie.map((t) => <li><a href={h('collectie')} class="no-underline transition-colors hover:text-merk-licht">{t}</a></li>)}
+        {soorten.map((x) => <li><a href={url(`${x.slug}/`)} class="no-underline transition-colors hover:text-merk-licht">{x.naam}</a></li>)}
       </ul>
     </div>
     <div class="lg:col-span-3">
@@ -47,7 +48,7 @@ const collectie = ['Relaxstoelen', 'Hoekbanken', 'Bankstellen', 'Draaistoelen', 
   </div>
   <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-lijn py-7 text-xs">
     <p>© {jaar} {site.naam}, {site.plaats}</p>
-    <p class="flex flex-wrap gap-x-6 gap-y-2"><a href={url('privacy/')} class="no-underline hover:text-wit">Privacyverklaring</a><span>Website door Sitefront</span></p>
+    <p class="flex flex-wrap gap-x-6 gap-y-2"><a href={url('veelgestelde-vragen/')} class="no-underline hover:text-wit">Veelgestelde vragen</a><a href={url('privacy/')} class="no-underline hover:text-wit">Privacyverklaring</a><span>Website door Sitefront</span></p>
   </div>
   {site.voorstel && <p class="wrap pb-8 text-xs">Foto's van meubels en showroom uit jullie eigen advertenties op Marktplaats. Sfeerfoto via Unsplash, ter illustratie. Reviews letterlijk van Google (stand 12 oktober 2026). Openingstijden van Google. Ophaalservice volgens opgave van de eigenaar.</p>}
   <div class="h-14 md:hidden" aria-hidden="true"></div>

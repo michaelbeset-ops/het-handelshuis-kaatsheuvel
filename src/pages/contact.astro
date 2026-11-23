@@ -3,7 +3,11 @@ import Base from '../layouts/Base.astro';
 import Kop from '../components/Kop.astro';
 import Voet from '../components/Voet.astro';
 import Icoon from '../components/Icoon.astro';
-import { site, url, waHoi, tijdVan } from '../data/site';
+import { Image } from 'astro:assets';
+import Gesprek from '../components/Gesprek.astro';
+import Ophaalstrook from '../components/Ophaalstrook.astro';
+import cRelax from '../assets/c-relax.jpg';
+import { site, faq, url, waHoi, tijdVan } from '../data/site';
 import { breadcrumbNode } from '../lib/schema';
 
 const dagen = ['Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag', 'Zondag'];
@@ -15,53 +19,72 @@ const dagen = ['Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterd
   schema={breadcrumbNode([{ name: 'Home', path: '/' }, { name: 'Contact en route', path: '/contact/' }])}
 >
   <Kop thuis={false} />
-  <main id="inhoud" class="wrap pb-28 pt-14 lg:pt-20">
-    <nav aria-label="Kruimelpad" class="text-sm text-steen">
-      <a href={url('')} class="link">Home</a><span class="mx-2" aria-hidden="true">/</span><span>Contact en route</span>
-    </nav>
-    <div class="mt-10 grid grid-cols-1 gap-y-12 lg:grid-cols-12 lg:gap-x-14">
-      <div class="min-w-0 lg:col-span-6">
-        <p class="eyebrow">Contact en route</p>
-        <h1 class="mt-5 text-4xl">Meubelwinkel aan de Jan de Rooijstraat in {site.plaats}.</h1>
-        <p class="mt-6 max-w-lg text-lg text-steen">De showroom van 1500 m² is open van dinsdag tot en met vrijdag, {site.open.tekst}, en op zaterdag van {site.open.tekstZa}. U hoeft geen afspraak te maken. De koffie staat klaar.</p>
-        <p class="mt-9"><a href={site.telHref} class="num font-kop text-[clamp(2.1rem,4.6vw,3.8rem)] font-black leading-none tracking-[-.01em] text-inkt no-underline transition-colors hover:text-merk">{site.tel}</a></p>
-        <p class="mt-3 text-steen">Bellen of WhatsApp, voor vragen over een meubel of bezorgen. Geen vervoer? Binnen {site.ophaalKm} km halen we u thuis op.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href={waHoi} class="knop knop-merk"><Icoon naam="wa" />WhatsApp</a>
-          <a href={site.route} class="knop knop-rand"><Icoon naam="pin" />Route plannen</a>
-        </div>
-        <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm"><a href={site.facebook} class="link">Facebook</a><a href={site.instagram} class="link">Instagram</a><a href={site.reviews} class="link">Reviews op Google</a></p>
-        <p class="mt-8 flex items-center gap-4"><Icoon naam="mail" class="h-5 w-5 flex-none text-merk" /><a href={`mailto:${site.email}`} class="link break-all">{site.email}</a></p>
-        <div class="mt-6 flex items-start gap-4">
-          <Icoon naam="pin" class="mt-1 h-5 w-5 flex-none text-merk" />
-          <p><b class="font-bold">{site.naam}</b><br /><span class="text-steen">{site.straat}<br />{site.postcode} {site.plaats}</span></p>
-        </div>
-        <h2 class="mt-14 text-2xl">In de regio</h2>
-        <p class="mt-3 max-w-lg text-steen">De showroom staat in {site.plaats}, in de buurt van {site.regio.slice(0, -1).join(', ')} en {site.regio.at(-1)}. Heeft u geen vervoer en woont u binnen {site.ophaalKm} km van de winkel, dan halen we u thuis op.</p>
-        <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          <a href={url('sta-op-stoelen/')} class="link">Sta-op stoelen</a><a href={url('#collectie')} class="link">Bekijk de collectie</a><a href={url('#service')} class="link">Bezorgen en ophaalservice</a><a href={url('#vragen')} class="link">Veelgestelde vragen</a>
-        </p>
-      </div>
-      <div class="min-w-0 lg:col-span-6">
-        <div class="kaart overflow-hidden">
-          <h2 class="border-b border-lijn-licht px-4 py-5 font-kop text-xl font-black tracking-[-.01em] sm:px-6">Openingstijden</h2>
-          <table class="w-full text-left">
-            <tbody>
-              {dagen.map((d, i) => {
-                const dag = (i + 1) % 7;
-                const open = site.open.dagen.includes(dag);
-                return (
-                  <tr class="border-b border-lijn-licht last:border-0">
-                    <th scope="row" class="py-3.5 pl-4 pr-2 font-medium sm:px-6">{d}</th>
-                    <td class={`num py-3.5 pl-2 pr-4 text-right sm:px-6 ${open ? '' : 'text-steen'}`}>{tijdVan(dag)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+  <main id="inhoud">
+    <!-- 1. Hero: showroomfoto met de gegevens en een witte kaart met openingstijden -->
+    <section class="relative isolate overflow-hidden bg-inkt pb-10 pt-6 text-wit md:pb-16 md:pt-8">
+      <Image src={cRelax} alt="Rij relaxstoelen in warme kleuren voor een rode bakstenen wand" widths={[720, 1024, 1400]} sizes="100vw" quality={72} loading="eager" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <span class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#222222f0_0%,#222222b8_55%,#22222266_100%)]" aria-hidden="true"></span>
+      <div class="wrap">
+        <nav aria-label="Kruimelpad" class="text-sm text-wit/80">
+          <a href={url('')} class="text-wit/80 underline underline-offset-4 hover:text-wit">Home</a><span class="mx-2" aria-hidden="true">/</span><span>Contact en route</span>
+        </nav>
+        <div class="mt-8 grid grid-cols-1 items-end gap-y-8 md:mt-12 lg:grid-cols-12 lg:gap-x-14">
+          <div class="min-w-0 lg:col-span-7">
+            <p class="eyebrow eyebrow-licht">Contact en route</p>
+            <h1 class="mt-4 text-4xl">Meubelwinkel aan de Jan de Rooijstraat in {site.plaats}.</h1>
+            <p class="mt-5 max-w-lg text-lg text-wit/90">U hoeft geen afspraak te maken. De koffie staat klaar.</p>
+            <p class="mt-6"><a href={site.telHref} class="num font-kop text-[clamp(2.4rem,4.6vw,3.8rem)] font-bold leading-none text-wit no-underline transition-colors hover:text-merk-licht">{site.tel}</a></p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href={waHoi} class="knop knop-merk"><Icoon naam="wa" />WhatsApp</a>
+              <a href={site.route} class="knop knop-wit"><Icoon naam="pin" />Route plannen</a>
+            </div>
+          </div>
+          <div class="kaart min-w-0 p-5 text-inkt shadow-[0_18px_40px_#22222240] md:p-7 lg:col-span-5">
+            <h2 class="text-2xl">Openingstijden</h2>
+            <table class="mt-3 w-full border-t border-lijn-licht text-left">
+              <tbody>
+                {dagen.map((d, i) => {
+                  const dag = (i + 1) % 7;
+                  const open = site.open.dagen.includes(dag);
+                  return (
+                    <tr class="border-b border-lijn-licht">
+                      <th scope="row" class="py-1.5 pr-2 font-normal text-steen">{d}</th>
+                      <td class={`num py-1.5 pl-2 text-right ${open ? 'font-bold' : 'text-steen'}`}>{tijdVan(dag)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+            <p class="mt-3 flex items-start gap-2.5 text-[.98rem]"><Icoon naam="pin" class="mt-1 h-4 w-4 flex-none text-merk" /><span><b>{site.naam}</b>, {site.straat}, {site.postcode} {site.plaats}</span></p>
+            <p class="mt-1.5 flex items-start gap-2.5 text-[.98rem]"><Icoon naam="mail" class="mt-1 h-4 w-4 flex-none text-merk" /><a href={`mailto:${site.email}`} class="link break-all">{site.email}</a></p>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- 2. Ophaalservice en bezorgen -->
+    <section class="py-9 md:py-12" aria-label="Ophaalservice en bezorgen">
+      <Ophaalstrook class="wrap" />
+    </section>
+
+    <!-- 3. In de regio -->
+    <section class="bg-inkt py-10 text-wit md:py-14" aria-labelledby="t-regio">
+      <div class="wrap grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-14">
+        <div class="min-w-0 lg:col-span-5">
+          <h2 id="t-regio" class="text-[2.1rem] md:text-[2.8rem]">In de regio.</h2>
+          <p class="mt-4 max-w-md text-mist">De showroom staat in {site.plaats}. Klanten komen uit de hele omgeving, tot zo'n 40 km rond de winkel.</p>
+          <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <a href={site.facebook} class="text-wit underline underline-offset-4">Facebook</a><a href={site.instagram} class="text-wit underline underline-offset-4">Instagram</a><a href={site.reviews} class="text-wit underline underline-offset-4">Reviews op Google</a>
+          </p>
+        </div>
+        <ul class="flex min-w-0 flex-wrap content-start gap-2 lg:col-span-7">
+          {site.regio.map((t) => <li class="chip chip-donker">{t}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Vragen over bezoek, als gesprek -->
+    <Gesprek vragen={[faq[0], faq[3], faq[1], faq[8]]} toon={3} kop="Vragen over uw bezoek?" />
   </main>
   <Voet />
 </Base>

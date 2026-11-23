@@ -1,0 +1,56 @@
+---
+// "Past hij bij u thuis?": de klant vult de maten van de hoekbank en van de muur in en ziet een plattegrond op schaal.
+// De vraag gaat daarna via WhatsApp naar de winkel. Staat alleen op de pagina Hoekbanken.
+import Icoon from './Icoon.astro';
+import { site, waHoi } from '../data/site';
+---
+<section id="past" class="zoek bg-inkt py-10 text-wit md:py-14" aria-labelledby="t-past">
+  <form class="wrap grid grid-cols-1 items-center gap-y-6 lg:grid-cols-12 lg:gap-x-14" data-zoek data-wa={site.wa}>
+    <div class="min-w-0 lg:col-span-6">
+      <p class="eyebrow eyebrow-licht">Even passen</p>
+      <h2 id="t-past" class="zoek-kop mt-4 text-4xl">Past hij bij u thuis?</h2>
+      <p class="zoek-lead mt-4 max-w-md text-mist">Vul de maten van de hoekbank en van uw muur in. U ziet meteen of het past.</p>
+      <div class="mt-5 grid grid-cols-3 gap-3 md:mt-6">
+        <label class="block"><span class="veld-label">Lange kant (cm)</span><input name="a" class="veld num" inputmode="numeric" value="290" /></label>
+        <label class="block"><span class="veld-label">Korte kant (cm)</span><input name="b" class="veld num" inputmode="numeric" value="220" /></label>
+        <label class="block"><span class="veld-label">Uw muur (cm)</span><input name="muur" class="veld num" inputmode="numeric" value="340" /></label>
+      </div>
+      <a href={waHoi} class="knop knop-merk mt-5 w-full sm:w-auto md:mt-7" data-verstuur target="_blank" rel="noopener"><Icoon naam="wa" />Vraag wat er staat</a>
+    </div>
+    <div class="min-w-0 lg:col-span-6">
+      <div class="plat p-3 md:p-4" data-plat role="img" aria-label="Plattegrond op schaal van de hoekbank langs uw muur"><svg data-svg class="zoek-tekening block h-auto w-full" viewBox="0 0 400 300" aria-hidden="true"></svg></div>
+      <p class="mt-3 text-center font-kop text-[1.35rem] font-bold leading-none md:text-[1.5rem]" data-past aria-live="polite"></p>
+    </div>
+  </form>
+</section>
+
+<script>
+  const f = document.querySelector<HTMLFormElement>('[data-zoek]');
+  const knop = f?.querySelector<HTMLAnchorElement>('[data-verstuur]');
+  const svg = f?.querySelector<SVGSVGElement>('[data-svg]');
+  const plat = f?.querySelector<HTMLElement>('[data-plat]');
+  const past = f?.querySelector<HTMLElement>('[data-past]');
+  if (f && knop && svg && plat) {
+    const getal = (v: FormDataEntryValue | null, d: number) => { const n = parseInt(String(v || '').replace(/\D/g, ''), 10); return n > 0 && n < 2000 ? n : d; };
+    const zet = () => {
+      const d = new FormData(f);
+      const a = getal(d.get('a'), 290), b = getal(d.get('b'), 220), muur = getal(d.get('muur'), 340);
+      // Tekening in cm: muur bovenaan, hoekbank in L-vorm ertegenaan. Zitdiepte geschetst op 95 cm.
+      const pad = 40, W = Math.max(muur, a) + pad * 2, H = b + pad * 2 + 30, diepte = Math.min(95, a, b), x0 = pad, y0 = pad + 20;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const fs = Math.max(W, H) / 22;
+      svg.innerHTML = `
+        <line x1="${x0}" y1="${pad}" x2="${x0 + muur}" y2="${pad}" stroke="#c4c4c4" stroke-width="6" stroke-linecap="round" />
+        <text x="${x0 + muur / 2}" y="${pad - 10}" fill="#c4c4c4" font-size="${fs * .8}" text-anchor="middle" font-family="Public Sans, sans-serif">muur ${muur} cm</text>
+        <path d="M${x0} ${y0}h${a}v${diepte}h-${a - diepte}v${b - diepte}h-${diepte}z" fill="#ff6a5c33" stroke="#ff6a5c" stroke-width="3" />
+        <text x="${x0 + a / 2}" y="${y0 + diepte / 2 + fs * .35}" fill="#ffffff" font-size="${fs}" font-weight="700" text-anchor="middle" font-family="Public Sans, sans-serif">${a} x ${b}</text>`;
+      plat.style.backgroundSize = `${(50 / W) * 100}% ${(50 / H) * 100}%`;
+      if (past) past.textContent = a <= muur ? `Past langs de muur, ${muur - a} cm over` : `${a - muur} cm langer dan de muur`;
+      const tekst = ['Hallo Het Handelshuis, ik zoek een hoekbank.', `Maat: ongeveer ${a} x ${b} cm, mijn muur is ${muur} cm.`, 'Wat staat er nu in de showroom?'].join('\n');
+      knop.href = `${f.dataset.wa}?text=${encodeURIComponent(tekst)}`;
+    };
+    f.addEventListener('input', zet);
+    f.addEventListener('submit', (e) => e.preventDefault());
+    zet();
+  }
+</script>

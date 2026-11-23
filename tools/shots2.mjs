@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-const U = 'http://127.0.0.1:4510/sitefront/het-handelshuis-kaatsheuvel/';
+const U = 'http://127.0.0.1:4510/';
 let b; try { b = await chromium.launch(); } catch { b = await chromium.launch({ channel: 'chrome' }); }
 for (const [w, h] of [[1440, 900], [1024, 768], [390, 844], [320, 640]]) {
   const p = await (await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, hasTouch: w < 500, deviceScaleFactor: 1 })).newPage();

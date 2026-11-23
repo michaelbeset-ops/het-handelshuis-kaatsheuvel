@@ -74,16 +74,12 @@
   .num { font-variant-numeric: lining-nums tabular-nums; }
 
   .eyebrow { display: inline-flex; align-items: center; gap: .7rem; font-size: .8125rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--color-merk); }
-  .eyebrow::before { content: ""; width: 1.6rem; height: 2px; background: currentColor; flex: none; }
   .eyebrow-licht { color: var(--color-merk-licht); }
   .eyebrow-wit { color: var(--color-wit); }
 
   .kaart { background: var(--color-wit); border: 1px solid var(--color-lijn-licht); border-radius: var(--radius-sm); box-shadow: 0 1px 2px #2222220d; }
-  .chip { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.5rem; padding: .4rem 1.05rem; border: 1.5px solid var(--color-linnen-3); border-radius: 999px; background: var(--color-wit); font-size: .95rem; font-weight: 500; color: var(--color-inkt); text-decoration: none; white-space: nowrap; }
-  .chip::before { content: ""; width: .42rem; height: .42rem; border-radius: 999px; background: var(--color-merk); flex: none; }
+  .chip { display: inline-flex; align-items: center; min-height: 2.25rem; padding: .3rem .85rem; border: 1px solid var(--color-linnen-3); border-radius: 8px; background: var(--color-wit); font-size: .95rem; font-weight: 500; color: var(--color-inkt); text-decoration: none; white-space: nowrap; }
   .chip-donker { background: transparent; border-color: #ffffff38; color: var(--color-wit); }
-  .chip-donker::before { background: var(--color-merk-licht); }
-  .bg-merk .chip-donker::before { background: var(--color-wit); }
 
   .stap-nr { font-family: var(--font-kop); font-weight: 700; font-size: 3.6rem; line-height: 1; letter-spacing: -.01em; color: var(--color-merk); }
 
@@ -137,6 +133,9 @@
   .stand-knop[aria-pressed='true'] { background: var(--color-merk); border-color: var(--color-merk); color: var(--color-wit); }
 
 
+  /* Hero past altijd in het scherm: titel schaalt mee met de hoogte, op lage schermen valt bijzaak weg */
+  .hero-titel { font-size: min(var(--text-hero), 12.5svh); line-height: .98; }
+
   /* Vaste kop die verschijnt na de hero */
   .plak { position: fixed; inset-inline: 0; top: 0; z-index: 45; transform: translateY(-110%); transition: transform .4s var(--ease-zacht); background: #222222f5; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--color-lijn); }
   .plak.is-aan { transform: none; }
@@ -147,4 +146,171 @@
   .js .rijs { opacity: 0; transform: translateY(16px); transition: opacity .9s var(--ease-zacht), transform .9s var(--ease-zacht); transition-delay: var(--d, 0s); }
   .js .rijs.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .js .rijs { opacity: 1; transform: none; transition: none; } }
+}
+
+/* Buiten de lagen, zodat dit wint van de utility-klassen: op lage schermen wordt de hero compacter. */
+.hero-titel { font-size: min(var(--text-hero), 12.5svh, 17vw); }
+@media (max-height: 700px) {
+  .hero-lead { margin-top: .8rem; font-size: 1rem; line-height: 1.5; }
+  .hero-knoppen { margin-top: 1.1rem; }
+  .hero-meta { margin-top: 1.1rem; }
+  .hero-meta > li:nth-child(n+2) { display: none; }
+}
+@media (max-height: 600px) {
+  .hero-meta { display: none; }
+  .hero-lead { font-size: .95rem; }
+}
+
+/* Mobiel: alles een maat kleiner (alle rem-maten schalen mee) en de hero krijgt lucht boven de bel-balk. */
+@media (max-width: 767px) {
+  html { font-size: 93.75%; }
+  .hero-titel { font-size: min(var(--text-hero), 12.5svh, 14.5vw); }
+  .hero-kop .eyebrow { font-size: .72rem; letter-spacing: .13em; white-space: nowrap; }
+  .hero-lead { font-size: 1rem; line-height: 1.55; }
+  .hero-knoppen .knop { min-height: 3rem; font-size: 1rem; }
+  .hero-in { padding-bottom: 6.25rem; }
+}
+@media (max-width: 767px) and (max-height: 600px) {
+  .hero-lead { font-size: .95rem; }
+}
+
+/* Veeglijst (kaarten naast elkaar op mobiel) zonder zichtbare schuifbalk */
+.veeg { scrollbar-width: none; scroll-padding-inline: 1.25rem; }
+.veeg::-webkit-scrollbar { display: none; }
+/* Ankers komen onder de vaste kop uit */
+@media (min-width: 1024px) { html { scroll-padding-top: 4.5rem; } }
+
+/* "Direct mee of op maat" past in één scherm: op lage schermen wordt de sectie compacter. */
+@media (min-width: 768px) and (max-height: 820px) {
+  .maat-lead { display: none; }
+  .maat-foto { padding-top: 1.75rem; padding-bottom: 9rem; }
+  .maat-kop { font-size: min(var(--text-4xl), 3.1rem); margin-top: .6rem; }
+  .maat-kaart { padding: 1.75rem; }
+  .maat { padding-bottom: 1.5rem; }
+}
+@media (max-width: 767px) and (max-height: 720px) {
+  .maat-foto { padding-top: 1.5rem; }
+  .maat-kaart > p { display: none; }
+  .maat-kaart > ul { margin-top: .9rem; }
+}
+@media (max-width: 767px) and (max-height: 600px) {
+  .maat-foto { padding-top: 1.1rem; padding-bottom: 7.6rem; }
+  .maat-kop { font-size: 2.1rem; margin-top: .5rem; }
+  .maat-kaart { padding: 1.1rem; }
+  .maat-kaart > ul { margin-top: .6rem; padding-top: .7rem; margin-bottom: .9rem; font-size: .93rem; }
+  .maat-kaart .knop { min-height: 2.75rem; font-size: .88rem; gap: .4rem; padding-inline: .5rem; }
+  .maat-nr { display: none; }
+  .maat { padding-bottom: .9rem; }
+}
+
+/* Tijdlijn "Zo werkt het": op desktop één lijn door de vier bolletjes, op mobiel losse kaartjes om te vegen. */
+@media (min-width: 768px) {
+  .tijdlijn { position: relative; }
+  .tijdlijn::before { content: ""; position: absolute; left: 3.9rem; right: 16%; top: 1.3rem; height: 2px; background: var(--color-linnen-3); }
+}
+@media (max-width: 767px) {
+  .tijdlijn-stap { background: var(--color-wit); border: 1px solid var(--color-lijn-licht); border-radius: var(--radius-sm); padding: 1.25rem; }
+}
+
+/* "Meubel zoeken" past in één scherm: tekening nooit te hoog, op lage schermen compacter. */
+.zoek-tekening { max-height: min(21rem, 34svh); }
+@media (min-width: 1024px) { .zoek-tekening { max-height: min(21rem, 52svh); } }
+@media (max-height: 820px) {
+  .zoek { padding-block: 1.75rem; }
+  .zoek-lead { display: none; }
+}
+@media (max-width: 1023px) and (max-height: 720px) {
+  .zoek { padding-block: 1.1rem; }
+  .zoek-kop { font-size: 2rem; margin-top: .4rem; }
+  .zoek .keuze { min-height: 2.3rem; padding: .25rem .7rem; font-size: .92rem; }
+  .zoek .veld { min-height: 2.6rem; }
+  .zoek .veld-label { font-size: .82rem; margin-bottom: .25rem; }
+  .zoek .knop { min-height: 2.8rem; }
+  .zoek-tekening { max-height: 21svh; }
+}
+@media (max-width: 767px) and (max-height: 880px) {
+  .zoek { padding-block: 1.75rem; }
+  .zoek-lead { display: none; }
+}
+@media (max-width: 767px) and (max-height: 600px) {
+  .zoek { padding-block: .9rem; }
+  .zoek-kop { font-size: 1.8rem; }
+  .zoek-tekening { max-height: 14svh; }
+  .zoek [data-past] { font-size: 1.1rem; margin-top: .5rem; }
+}
+
+/* Vragen als gesprek. Desktop: de drie vaste paren onder elkaar. Mobiel: alleen het gekozen paar, in een vak met vaste hoogte. */
+.chat-paar { display: none; }
+@media (min-width: 768px) {
+  .chat { display: flex; flex-direction: column; gap: .75rem; }
+  .chat-paar[data-vast='ja'] { display: block; }
+}
+@media (max-width: 767px) {
+  .chat { min-height: 12.5rem; }
+  .chat-paar[data-aan='ja'] { display: block; }
+  .chat-paar p { font-size: .98rem; }
+}
+
+/* Visitekaartje (contact) past in één scherm op lage telefoons. */
+@media (max-width: 767px) and (max-height: 720px) {
+  .visite { padding-block: 1.25rem; }
+  .visite-links { flex-direction: row; align-items: center; padding: 1rem 1.25rem; gap: 1rem; }
+  .visite-links svg { height: 2.6rem; }
+  .visite-links h2 { font-size: 1.25rem; text-align: right; }
+  .visite-links p { display: none; }
+  .visite-rechts { padding: 1.1rem 1.25rem; }
+  .visite-rechts dt { display: none; }
+  .visite-rechts dl > * + * { margin-top: .6rem; }
+  .visite-rechts .knop { min-height: 2.8rem; padding-inline: 1.1rem; font-size: 1rem; }
+  .visite-rechts > div { margin-top: 1rem; }
+}
+@media (max-width: 767px) and (max-height: 600px) {
+  .visite { padding-block: .75rem; }
+  .visite-links h2 { display: none; }
+  .visite-links { padding-block: .75rem; }
+  .visite-rechts dl > * + * { margin-top: .45rem; }
+  .visite-rechts dd, .visite-rechts dd a { font-size: .95rem; }
+  .visite-rechts dd a.num { font-size: 1.6rem; }
+}
+
+.chat-keuze[aria-pressed='true'] { background: var(--color-inkt); border-color: var(--color-inkt); color: var(--color-wit); }
+.chat-keuze.is-donker[aria-pressed='true'] { background: var(--color-wit); border-color: var(--color-wit); color: var(--color-inkt); }
+/* Standen-wisselaar op de donkere hero van de sta-op pagina: niet hoger dan het scherm toelaat */
+.staop-standen .standen > div:first-child { aspect-ratio: 5 / 4; max-height: 46svh; width: 100%; }
+@media (min-width: 1024px) { .staop-standen .standen > div:first-child { aspect-ratio: 1 / 1; max-height: 56svh; } }
+
+/* ===== Touchschermen: tikvlakken van minstens 48 x 48 px ===== */
+@media (pointer: coarse) {
+  .knop, a.chip, .chat-keuze, .keuze, .veld, .stand-knop { min-height: 48px !important; }
+  .lichtbak-knop { width: 48px; height: 48px; }
+  [data-menu-knop] { width: 48px; height: 48px; }
+  header .wrap > a, a.num.font-kop { display: inline-flex; align-items: center; min-height: 48px; }
+  header > div:first-child > .wrap { height: 48px; }
+  header ul a, .plak ul a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; }
+  header li ul a, #menu-nav ul a { display: flex; justify-content: flex-start; }
+  nav[aria-label='Kruimelpad'] a { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; }
+  footer a { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; }
+  footer a.grid { justify-content: center; }
+  footer ul > li + li, footer .space-y-2 > * + * { margin-top: 0; }
+  footer ul { row-gap: 0; }
+}
+/* ===== Touchschermen: geen blijvende hover-effecten na een tik ===== */
+@media (hover: none) {
+  .knop-merk:hover { background: var(--color-merk); }
+  .knop-wit:hover { background: transparent; color: var(--color-wit); border-color: #ffffffb3; }
+  .knop-rand:hover { border-color: var(--color-linnen-3); color: var(--color-inkt); }
+  .knop-inkt:hover { background: var(--color-inkt); }
+  .link:hover { color: inherit; }
+  .stand-knop:hover { border-color: var(--color-linnen-3); }
+  .stand-knop[aria-pressed='true']:hover { border-color: var(--color-merk); }
+  .keuze:hover { border-color: #ffffff38; }
+  .veld:hover { border-color: #ffffff38; }
+  .vraag summary:hover h3 { color: inherit; }
+  .lichtbak-knop:hover { background: var(--color-wit); color: var(--color-inkt); }
+  .band:hover .band-spoor { animation-play-state: running; }
+}
+@media (pointer: coarse) {
+  [data-menu-knop] { flex: none; }
+  header > div:first-child a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; }
+  a[aria-label$='naar de homepage'] { display: inline-flex; align-items: center; min-height: 48px; }
 }

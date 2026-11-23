@@ -1,0 +1,22 @@
+---
+// Ophaalservice, bewust klein en vriendelijk: een smalle rode strook met één regel over bezorgen eronder.
+// Ophaalservice = de klant thuis ophalen (opgave Michael 23-11-2026). Ze komen niet met stoelen naar de klant.
+import Icoon from './Icoon.astro';
+import { site, waMet } from '../data/site';
+
+interface Props { bericht?: string; id?: string; class?: string }
+const { bericht = 'Hallo Het Handelshuis, ik wil graag gebruikmaken van de ophaalservice.', id, class: cls = '' } = Astro.props;
+---
+<div id={id} class={cls}>
+  <div class="flex flex-col gap-5 rounded-[12px] bg-merk p-6 text-wit md:flex-row md:items-center md:justify-between md:px-8 md:py-6">
+    <div class="flex items-center gap-5">
+      <Icoon naam="bus" class="h-9 w-9 flex-none" />
+      <div class="min-w-0">
+        <h2 class="text-[1.8rem] md:text-[2.1rem]">Geen vervoer? Wij halen u op.</h2>
+        <p class="mt-1 text-wit/90">Woont u binnen {site.ophaalKm} km van de winkel, dan halen we u thuis op.</p>
+      </div>
+    </div>
+    <a href={waMet(bericht)} class="knop knop-inkt flex-none self-start md:self-center"><Icoon naam="wa" />Afspreken</a>
+  </div>
+  <p class="mt-4 flex items-start gap-3 px-1 md:px-8"><Icoon naam="pakje" class="mt-1 h-5 w-5 flex-none text-merk" /><span><b>Wij bezorgen ook thuis.</b> <span class="text-steen">Geen busje of aanhanger? Dan brengen we uw nieuwe meubels bij u thuis.</span></span></p>
+</div>

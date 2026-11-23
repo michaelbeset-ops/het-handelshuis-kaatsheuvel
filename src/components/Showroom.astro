@@ -1,0 +1,125 @@
+---
+// Showroom: brede foto met witte kaart (openingstijden), daaronder een lopende fotoband van de showroom.
+// Een foto aanklikken opent hem groot, met vorige en volgende. Past op elk scherm in één beeld.
+import { Image, getImage } from 'astro:assets';
+import Icoon from './Icoon.astro';
+import { site } from '../data/site';
+import sRelax from '../assets/s-relax.jpg';
+import sTafels from '../assets/s-tafels.jpg';
+import sLeer from '../assets/s-leer.jpg';
+import sFauteuil from '../assets/s-fauteuil.jpg';
+import cRelax from '../assets/c-relax.jpg';
+import cHoek from '../assets/c-hoek.jpg';
+import cDraai from '../assets/c-draai.jpg';
+import mKast from '../assets/m-kast.jpg';
+
+const bron = [
+  { src: cRelax, alt: 'Rij relaxstoelen in warme kleuren voor een rode bakstenen wand' },
+  { src: sRelax, alt: 'Relaxstoelen in blauw, grijs en rood rond een salontafel voor de bakstenen wand' },
+  { src: cHoek, alt: 'Lichte hoekbank met longchair voor de bakstenen wand in de showroom' },
+  { src: sTafels, alt: 'Boomstam eettafels met eetkamerstoelen' },
+  { src: cDraai, alt: 'Vier draaistoelen in grijs, groen, wit en taupe op een rij in de showroom' },
+  { src: sLeer, alt: 'Zwarte leren hoekbank met mango houten bijzettafels' },
+  { src: mKast, alt: 'Mango houten vitrinekast met zwart staal voor de bakstenen wand' },
+  { src: sFauteuil, alt: 'Draaistoelen in groene en beige stof op een rij in de showroom' },
+];
+const fotos = await Promise.all(bron.map(async (f) => ({ ...f, groot: (await getImage({ src: f.src, width: 1400, format: 'webp', quality: 76 })).src })));
+const uren: [string, string, string][] = [['Dinsdag t/m vrijdag', 'Di t/m vr', site.open.tekst], ['Zaterdag', 'Zaterdag', site.open.tekstZa], ['Zondag en maandag', 'Zo en ma', 'Gesloten']];
+---
+<section id="showroom" class="showroom" aria-labelledby="t-show" data-showroom data-fotos={JSON.stringify(fotos.map((f) => ({ g: f.groot, a: f.alt })))}>
+  <div class="showroom-top relative isolate overflow-hidden bg-inkt py-10 text-wit md:py-14">
+    <Image src={cRelax} alt={fotos[0].alt} widths={[720, 1024]} sizes="100vw" quality={74} class="absolute inset-0 -z-20 h-full w-full object-cover" />
+    <span class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#222222e6_0%,#22222280_55%,#22222233_100%)]" aria-hidden="true"></span>
+    <div class="wrap grid grid-cols-1 items-end gap-y-6 lg:grid-cols-12 lg:gap-x-14">
+      <div class="min-w-0 lg:col-span-7">
+        <p class="eyebrow eyebrow-licht">Showroom</p>
+        <h2 id="t-show" class="showroom-kop mt-4 text-4xl">Kom kijken. De koffie staat klaar.</h2>
+        <p class="showroom-lead mt-4 hidden max-w-lg text-lg text-wit/90 md:block">1500 m² met banken, stoelen, tafels en kasten. U bent van harte welkom.</p>
+      </div>
+      <div class="showroom-kaart kaart min-w-0 p-5 text-inkt shadow-[0_18px_40px_#22222240] md:p-7 lg:col-span-5">
+        <h3 class="text-2xl">Openingstijden</h3>
+        <dl class="mt-3 border-t border-lijn-licht">
+          {uren.map(([lang, kort, t]) => <div class="flex justify-between gap-4 border-b border-lijn-licht py-2"><dt class="text-steen"><span class="sm:hidden">{kort}</span><span class="hidden sm:inline">{lang}</span></dt><dd class="num whitespace-nowrap font-bold">{t}</dd></div>)}
+        </dl>
+        <p class="mt-3 flex items-start gap-2.5 text-[.98rem] text-steen"><Icoon naam="pin" class="mt-1 h-4 w-4 flex-none text-merk" />{site.straat}, {site.plaats}</p>
+        <a href={site.route} class="knop knop-merk mt-4 w-full md:mt-5">Route plannen<Icoon naam="pijl" /></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-inkt pb-4 pt-3 md:pb-5 md:pt-4">
+    <div class="band">
+      <ul class="band-spoor fotoband">
+        {[...fotos, ...fotos].map((f, i) => (
+          <li aria-hidden={i >= fotos.length ? 'true' : undefined}>
+            <button type="button" data-open={i % fotos.length} tabindex={i >= fotos.length ? -1 : 0} class="group block cursor-zoom-in overflow-hidden rounded-[10px]" aria-label={`Foto groot bekijken: ${f.alt}`}>
+              <Image src={f.src} alt={f.alt} widths={[320, 480]} sizes="280px" quality={70} class="showroom-strook w-auto object-cover transition-transform duration-500 group-hover:scale-[1.05]" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <dialog class="lichtbak" data-lichtbak aria-label="Foto's van de showroom">
+    <img src={fotos[0].groot} alt="" width="1400" height="1050" loading="lazy" data-lichtbak-foto />
+    <button type="button" class="lichtbak-knop lichtbak-vorige" data-stap="-1" aria-label="Vorige foto"><Icoon naam="pijl" class="h-5 w-5 rotate-180" /></button>
+    <button type="button" class="lichtbak-knop lichtbak-volgende" data-stap="1" aria-label="Volgende foto"><Icoon naam="pijl" class="h-5 w-5" /></button>
+    <form method="dialog"><button class="lichtbak-knop lichtbak-sluit" aria-label="Sluiten"><Icoon naam="plus" class="h-6 w-6 rotate-45" /></button></form>
+  </dialog>
+</section>
+
+<style is:global>
+  .showroom-strook { height: 7.5rem; }
+  @media (min-width: 768px) { .showroom-strook { height: 10.5rem; } }
+  .fotoband { animation-duration: 75s; animation-direction: reverse; padding-block: 0; }
+  .fotoband > li { margin-right: .75rem; }
+
+  .lichtbak { max-width: min(92vw, 75rem); max-height: 90vh; padding: 0; border: 0; border-radius: 12px; background: transparent; overflow: visible; }
+  .lichtbak::backdrop { background: #222222eb; }
+  .lichtbak img { display: block; width: auto; height: auto; max-width: 100%; max-height: 88vh; border-radius: 12px; }
+  .lichtbak-knop { position: absolute; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--color-wit); color: var(--color-inkt); cursor: pointer; }
+  .lichtbak-knop:hover { background: var(--color-merk); color: var(--color-wit); }
+  .lichtbak-sluit { right: .75rem; top: .75rem; }
+  .lichtbak-vorige { left: .75rem; top: 50%; transform: translateY(-50%); }
+  .lichtbak-volgende { right: .75rem; top: 50%; transform: translateY(-50%); }
+
+  /* Past in één scherm: op lage schermen compacter */
+  @media (min-width: 768px) and (max-height: 820px) {
+    .showroom-top { padding-block: 2.25rem; }
+    .showroom-lead { display: none; }
+    .showroom-kaart { padding: 1.4rem; }
+    .showroom-strook { height: 8.5rem; }
+  }
+  @media (max-width: 767px) and (max-height: 720px) {
+    .showroom-top { padding-block: 1.5rem; }
+    .showroom-kop { font-size: 2.2rem; margin-top: .6rem; }
+    .showroom-kaart { padding: 1rem; }
+    .showroom-kaart h3 { display: none; }
+    .showroom-kaart dl { margin-top: 0; border-top: 0; }
+    .showroom-strook { height: 5.5rem; }
+  }
+  @media (max-width: 767px) and (max-height: 600px) {
+    .showroom-top { padding-block: 1.1rem; }
+    .showroom-kop { font-size: 1.9rem; }
+    .showroom-kaart dl > div { padding-block: .3rem; }
+    .showroom-kaart .knop { min-height: 2.6rem; margin-top: .6rem; }
+    .showroom-strook { height: 4.2rem; }
+  }
+</style>
+
+<script>
+  // Lichtbak met vorige en volgende
+  const sectie = document.querySelector<HTMLElement>('[data-showroom]');
+  const bak = sectie?.querySelector<HTMLDialogElement>('[data-lichtbak]');
+  const beeld = sectie?.querySelector<HTMLImageElement>('[data-lichtbak-foto]');
+  if (sectie && bak && beeld) {
+    const fotos: { g: string; a: string }[] = JSON.parse(sectie.dataset.fotos || '[]');
+    let nu = 0;
+    const toon = (i: number) => { nu = (i + fotos.length) % fotos.length; beeld.src = fotos[nu].g; beeld.alt = fotos[nu].a; };
+    sectie.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((k) => k.addEventListener('click', () => { toon(Number(k.dataset.open)); bak.showModal(); }));
+    bak.querySelectorAll<HTMLButtonElement>('[data-stap]').forEach((k) => k.addEventListener('click', () => toon(nu + Number(k.dataset.stap))));
+    bak.addEventListener('click', (e) => { if (e.target === bak) bak.close(); });
+    bak.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') toon(nu + 1); if (e.key === 'ArrowLeft') toon(nu - 1); });
+  }
+</script>

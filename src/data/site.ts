@@ -73,6 +73,5 @@ export const faqStaop = [
   { q: 'In welke materialen en kleuren zijn de sta-op stoelen er?', a: 'In microleder, echt leder en stof, in diverse kleuren. Er zijn ook modellen met relaxfunctie.' },
   { q: 'Kan ik een sta-op stoel eerst proberen?', a: 'Ja. De stoelen staan in de showroom in Kaatsheuvel. U kunt gaan zitten, de bediening proberen en rustig vergelijken.' },
   { q: 'Ik heb geen vervoer. Hoe kom ik bij de showroom?', a: 'Woont u binnen 20 km van de winkel, dan halen we u thuis op. Bel of app naar 06 21 70 59 72 om een moment af te spreken.' },
-  { q: 'Komen jullie ook bij mij thuis langs?', a: 'Ja. Bent u niet goed ter been of kunt u niet van huis, dan komen we bij u thuis langs met diverse modellen sta-op stoelen. We demonstreren ze en u kunt ze meteen uittesten. Bel 06 21 70 59 72 voor een afspraak.' },
   { q: 'Kan ik de stoel direct meenemen?', a: 'Staat de stoel op voorraad, dan kunt u hem direct meenemen. We kunnen hem ook bij u thuis bezorgen.' },
 ];

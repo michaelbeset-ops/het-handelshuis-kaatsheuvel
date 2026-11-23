@@ -21,3 +21,23 @@ stand-zit/relax/op.jpg: mp124, mp122, mp121 (dezelfde blauwe sta-op stoel in dri
 
 23-11-2026, van hun Facebook-pagina (facebook.com/HethandelshuisKaatsheuvel/photos), originelen in bron/fb:
 c-draai.jpg = fbid 1683801377083858, c-hoek.jpg = fbid 1674045301392799, staop-d.jpg = fbid 1674045358059460, s-fauteuil.jpg = fbid 1674045534726109.
+r-grijs.jpg = fbid 1674045594726103, m-kast.jpg = fbid 1674045491392780 (uitsnede 4:3).
+
+23-11-2026 (tweede ronde), van hun Facebook-pagina, originelen in bron/fb (hh-fb-<fbid>.jpg):
+b-box.jpg = fbid 1495466142584050
+r-oranje.jpg = fbid 1495466345917363
+r-groep.jpg = fbid 1495466402584024
+t-rond.jpg = fbid 1566137815516882
+d-groen.jpg = fbid 1566137812183549
+h-groen.jpg = fbid 1566137808850216
+d-beige.jpg = fbid 1566137802183550
+h-grijs.jpg = fbid 1566137798850217
+m-open.jpg = fbid 1566137788850218
+m-dressoir.jpg = fbid 1542180917912572
+t-bank.jpg = fbid 1542180914579239
+h-wit.jpg = fbid 1542180901245907
+h-grijs2.jpg = fbid 1542180887912575
+d-grijs.jpg = fbid 1639888048141858
+m-tv.jpg = fbid 1639887841475212
+staop-e.jpg = fbid 1639888011475195
+Van Marktplaats (bron/mp/img): bk-groen.jpg = mp006, bk-licht.jpg = mp100.

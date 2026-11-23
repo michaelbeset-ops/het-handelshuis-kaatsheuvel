@@ -8,9 +8,9 @@ const h = (id: string) => (id.endsWith('/') ? url(id) : thuis ? `#${id}` : url(`
 const nav = [['collectie', 'Collectie'], ['sta-op-stoelen/', 'Sta-op stoelen'], ['op-maat', 'Op maat'], ['service', 'Ophaalservice'], ['reviews', 'Reviews'], ['contact', 'Contact']];
 const usp = ['1500 m² aan meubels', 'Veel op voorraad, direct mee', `Ophaalservice binnen ${site.ophaalKm} km`, 'Ook op maat en in uw kleur'];
 ---
-<!-- Kop in de stijl van het logo: wit vlak, antraciet letters, rood als accent -->
-<header class="relative z-40 bg-wit">
-  <div class="hidden bg-inkt lg:block">
+<!-- Kop in de kleuren van het logo: antraciet vlak, witte letters, rood huisje en rode knop -->
+<header class="relative z-40 bg-inkt">
+  <div class="hidden border-b border-lijn lg:block">
     <div class="wrap flex h-11 items-center justify-between gap-6 text-[.875rem] text-wit/90">
       <ul class="flex gap-7">
         {usp.map((e, i) => <li class={`items-center gap-2 ${i === 3 ? 'hidden xl:flex' : 'flex'}`}><Icoon naam="vink" class="h-4 w-4 text-merk-licht" />{e}</li>)}
@@ -23,36 +23,36 @@ const usp = ['1500 m² aan meubels', 'Veel op voorraad, direct mee', `Ophaalserv
     </div>
   </div>
   <div class="wrap flex h-20 items-center justify-between gap-3 md:h-24 md:gap-6">
-    <Merk />
+    <Merk opDonker />
     <nav aria-label="Hoofdmenu" class="hidden lg:block">
       <ul class="flex gap-[1.15rem] whitespace-nowrap text-[1rem] font-medium xl:gap-7 xl:text-[1.02rem]">
-        {nav.map(([id, t]) => <li class={id === 'reviews' ? 'hidden xl:block' : ''}><a href={h(id)} class="text-inkt no-underline transition-colors duration-200 hover:text-merk">{t}</a></li>)}
+        {nav.map(([id, t]) => <li class={id === 'reviews' ? 'hidden xl:block' : ''}><a href={h(id)} class="text-wit no-underline transition-colors duration-200 hover:text-merk-licht">{t}</a></li>)}
       </ul>
     </nav>
     <div class="flex items-center gap-4">
       <a href={h('zoeken')} class="knop knop-merk hidden min-h-11 px-5 md:inline-flex">Meubel zoeken</a>
-      <button type="button" class="grid h-11 w-11 place-items-center text-inkt lg:hidden" aria-expanded="false" aria-controls="menu-nav" data-menu-knop>
+      <button type="button" class="grid h-11 w-11 place-items-center text-wit lg:hidden" aria-expanded="false" aria-controls="menu-nav" data-menu-knop>
         <span class="sr-only">Menu</span>
         <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
       </button>
     </div>
   </div>
-  <nav id="menu-nav" aria-label="Menu" class="absolute inset-x-0 top-full hidden border-t border-lijn-licht bg-wit shadow-[0_18px_30px_#22222226] lg:hidden" data-menu>
+  <nav id="menu-nav" aria-label="Menu" class="absolute inset-x-0 top-full hidden border-t border-lijn bg-inkt shadow-[0_18px_30px_#22222266] lg:hidden" data-menu>
     <ul class="wrap pb-8 pt-2">
-      {[...nav, ['zoeken', 'Meubel zoeken']].map(([id, t]) => <li><a href={h(id)} class="block border-b border-lijn-licht py-4 font-kop text-3xl font-bold text-inkt no-underline">{t}</a></li>)}
-      <li class="pt-6"><a href={site.telHref} class="num font-medium text-steen no-underline">{site.tel}</a></li>
+      {[...nav, ['zoeken', 'Meubel zoeken']].map(([id, t]) => <li><a href={h(id)} class="block border-b border-lijn py-4 font-kop text-3xl font-bold text-wit no-underline">{t}</a></li>)}
+      <li class="pt-6"><a href={site.telHref} class="num font-medium text-mist no-underline">{site.tel}</a></li>
     </ul>
   </nav>
 </header>
 
 <div class="plak hidden lg:block" data-plak aria-hidden="true">
   <div class="wrap flex h-[4.5rem] items-center justify-between gap-6">
-    <Merk klein tabindex={-1} />
+    <Merk klein opDonker tabindex={-1} />
     <ul class="flex gap-[1.15rem] whitespace-nowrap text-[.98rem] font-medium xl:gap-7">
-      {nav.map(([id, t]) => <li class={id === 'reviews' ? 'hidden xl:block' : ''}><a href={h(id)} tabindex="-1" class="text-inkt no-underline transition-colors duration-200 hover:text-merk">{t}</a></li>)}
+      {nav.map(([id, t]) => <li class={id === 'reviews' ? 'hidden xl:block' : ''}><a href={h(id)} tabindex="-1" class="text-wit no-underline transition-colors duration-200 hover:text-merk-licht">{t}</a></li>)}
     </ul>
     <div class="flex items-center gap-5">
-      <a href={site.telHref} tabindex="-1" class="num hidden items-center gap-2 font-bold text-inkt no-underline hover:text-merk xl:flex"><Icoon naam="tel" class="h-4 w-4 text-merk" />{site.tel}</a>
+      <a href={site.telHref} tabindex="-1" class="num hidden items-center gap-2 font-bold text-wit no-underline hover:text-merk-licht xl:flex"><Icoon naam="tel" class="h-4 w-4 text-merk-licht" />{site.tel}</a>
       <a href={h('zoeken')} tabindex="-1" class="knop knop-merk min-h-10 px-5 text-[.98rem]">Meubel zoeken</a>
     </div>
   </div>

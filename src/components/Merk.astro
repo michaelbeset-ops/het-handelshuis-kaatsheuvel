@@ -1,10 +1,14 @@
 ---
-// Woordmerk naar hun eigen advertentiebeeld (bron/mp/img/mp036.jpg): HET HANDELSHUIS in kapitalen met KAATSHEUVEL eronder.
+// Hun eigen logo (Facebook-omslag en advertenties), nagetekend als SVG zodat het scherp blijft:
+// rood huisje als open lijn, HET HANDELSHUIS in smalle kapitalen, KAATSHEUVEL gespatieerd eronder.
 import { url } from '../data/site';
-interface Props { donker?: boolean }
-const { donker = false } = Astro.props;
+interface Props { opDonker?: boolean; klein?: boolean; tabindex?: number }
+const { opDonker = false, klein = false, tabindex } = Astro.props;
 ---
-<a href={url('')} class={`inline-flex flex-col no-underline ${donker ? 'text-inkt' : 'text-wit'}`}>
-  <span class="font-kop text-[1.3rem] font-black uppercase leading-none tracking-[-.02em] sm:text-[1.5rem]">Het Handelshuis</span>
-  <span class="mt-1.5 flex items-center gap-2 text-[.62rem] font-bold uppercase leading-none tracking-[.42em] text-merk-licht sm:text-[.68rem]"><span class="h-px w-5 bg-current" aria-hidden="true"></span> Kaatsheuvel</span>
+<a href={url('')} tabindex={tabindex} class={`inline-flex flex-none no-underline ${opDonker ? 'text-wit' : 'text-inkt'}`} aria-label="Het Handelshuis Kaatsheuvel, naar de homepage">
+  <svg viewBox="0 0 372 132" class={klein ? 'h-11 w-auto' : 'h-[3.2rem] w-auto md:h-[4rem]'} aria-hidden="true">
+    <path d="M42 110H8V46L48 6l44 44" fill="none" stroke="var(--color-merk)" stroke-width="5" />
+    <text x="20" y="97" fill="currentColor" font-family="var(--font-kop)" font-weight="700" font-size="64" textLength="344" lengthAdjust="spacingAndGlyphs">HET HANDELSHUIS</text>
+    <text x="112" y="127" fill="currentColor" font-family="var(--font-sans)" font-weight="500" font-size="17" textLength="176" lengthAdjust="spacing">KAATSHEUVEL</text>
+  </svg>
 </a>

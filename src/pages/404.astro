@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Kop from '../components/Kop.astro';
+import Voet from '../components/Voet.astro';
+import Icoon from '../components/Icoon.astro';
+import { site, url } from '../data/site';
+---
+<Base title="Pagina niet gevonden" description={`Deze pagina bestaat niet (meer). Ga terug naar de homepage van ${site.naam} in ${site.plaats} of bel ons.`} noindex>
+  <Kop thuis={false} />
+  <main id="inhoud" class="wrap pb-28 pt-16 lg:pt-24">
+    <p class="eyebrow">Fout 404</p>
+    <h1 class="mt-5 max-w-3xl text-4xl">Deze pagina staat niet in de showroom.</h1>
+    <p class="mt-6 max-w-xl text-lg text-steen">De pagina die u zoekt bestaat niet of is verplaatst. Op de homepage vindt u de collectie, de openingstijden en de route.</p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href={url('')} class="knop knop-merk">Naar de homepage<Icoon naam="pijl" /></a>
+      <a href={site.telHref} class="knop knop-rand num"><Icoon naam="tel" />{site.tel}</a>
+    </div>
+  </main>
+  <Voet />
+</Base>

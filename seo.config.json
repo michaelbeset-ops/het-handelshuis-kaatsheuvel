@@ -1,0 +1,171 @@
+{
+  "slug": "het-handelshuis",
+  "site": "https://www.handelshuis-kaatsheuvel.nl",
+  "base": "",
+  "githubPagesUrl": "https://michaelbeset-ops.github.io/sitefront/het-handelshuis-kaatsheuvel/",
+  "mode": "demo",
+  "language": "nl-NL",
+  "branche": "meubels",
+  "strategy": [
+    "lokaal",
+    "ai"
+  ],
+  "brandTerms": [
+    "het handelshuis",
+    "handelshuis kaatsheuvel",
+    "hethandelshuis",
+    "handelshuis-kaatsheuvel"
+  ],
+  "business": {
+    "schemaType": "FurnitureStore",
+    "name": "Het Handelshuis",
+    "legalName": "Het Handelshuis Kaatsheuvel",
+    "description": "Het Handelshuis is een meubelwinkel in Kaatsheuvel met een showroom van 1500 m² vol sta-op stoelen, relaxstoelen, hoekbanken, bankstellen, draaistoelen, boxsprings en mango houten meubels, direct mee of op maat.",
+    "kvk": "63834952",
+    "vatID": "",
+    "foundingYear": "1990",
+    "founder": "",
+    "showAddress": true,
+    "street": "Jan de Rooijstraat 47B",
+    "postalCode": "5171 DR",
+    "city": "Kaatsheuvel",
+    "region": "Noord-Brabant",
+    "country": "NL",
+    "geo": {
+      "lat": 51.6649227,
+      "lng": 5.0312039
+    },
+    "phone": "+31621705972",
+    "phoneDisplay": "06 21 70 59 72",
+    "whatsapp": "31621705972",
+    "email": "hethandelshuis@hotmail.com",
+    "priceRange": "",
+    "openingHours": [
+      {
+        "days": [
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "11:00",
+        "closes": "17:30"
+      },
+      {
+        "days": [
+          "Saturday"
+        ],
+        "opens": "11:00",
+        "closes": "17:00"
+      }
+    ],
+    "specialHours": [],
+    "areaServed": [
+      "Kaatsheuvel",
+      "Loon op Zand",
+      "Sprang-Capelle",
+      "Waalwijk",
+      "Waspik",
+      "Drunen",
+      "Vlijmen",
+      "Heusden",
+      "Udenhout",
+      "Dongen",
+      "Rijen",
+      "Oosterhout",
+      "Raamsdonksveer",
+      "Tilburg",
+      "Goirle",
+      "Oisterwijk",
+      "Breda",
+      "'s-Hertogenbosch",
+      "Vught",
+      "Gorinchem"
+    ],
+    "gbpUrl": "https://www.google.com/maps/place/Het+handelshuis/@51.6649227,5.0312039,17z/data=!4m6!3m5!1s0x47c6912d7798d991:0xed7352f395a69d01!8m2!3d51.6649227!4d5.0312039!16s%2Fg%2F1td7gz18",
+    "reviewLink": "",
+    "gbpPrimaryCategory": "Meubelwinkel",
+    "sameAs": [
+      "https://www.facebook.com/HetHandelshuisInKaatsheuvel/",
+      "https://www.instagram.com/handelshuis_kaatsheuvel/",
+      "https://www.marktplaats.nl/u/het-handelshuis/7353345/"
+    ],
+    "logo": "/logo.png",
+    "image": "/og.jpg",
+    "extra": {}
+  },
+  "services": [
+    {
+      "name": "Sta-op stoelen",
+      "path": "/sta-op-stoelen/",
+      "summary": "Sta-op stoelen in microleder, echt leder en stof, in diverse kleuren. Uitproberen in de showroom.",
+      "keywords": [
+        "sta-op stoel kaatsheuvel",
+        "sta-op stoel tilburg",
+        "sta-op stoel waalwijk",
+        "sta op stoel kopen brabant"
+      ]
+    },
+    {
+      "name": "Hoekbanken en bankstellen",
+      "path": "/#collectie",
+      "summary": "Hoekbanken en bankstellen in leder, stof en microleer, op voorraad of op maat.",
+      "keywords": [
+        "hoekbank kaatsheuvel",
+        "bankstel kopen tilburg",
+        "leren hoekbank brabant"
+      ]
+    },
+    {
+      "name": "Relaxstoelen en draaistoelen",
+      "path": "/#collectie",
+      "summary": "Keuze uit meer dan 100 modellen relaxstoelen, en luxe draaistoelen die direct leverbaar zijn.",
+      "keywords": [
+        "relaxstoel kaatsheuvel",
+        "relaxfauteuil waalwijk",
+        "draaistoel direct leverbaar"
+      ]
+    },
+    {
+      "name": "Boxsprings en hoog-laag bedden",
+      "path": "/#collectie",
+      "summary": "Boxsprings, medische boxsprings en hoog-laag bedden.",
+      "keywords": [
+        "boxspring kaatsheuvel",
+        "hoog laag bed brabant",
+        "medische boxspring"
+      ]
+    },
+    {
+      "name": "Bank op maat",
+      "path": "/#op-maat",
+      "summary": "Banken uit de vaste collectie op de centimeter in de gewenste maat en kleur.",
+      "keywords": [
+        "bank op maat",
+        "hoekbank op maat brabant"
+      ]
+    },
+    {
+      "name": "Bezorgen en ophaalservice",
+      "path": "/#service",
+      "summary": "Direct mee of thuisbezorgd. Geen vervoer? Binnen 20 km van de winkel halen we u thuis op.",
+      "keywords": [
+        "meubels bezorgen kaatsheuvel",
+        "meubelwinkel ophaalservice"
+      ]
+    }
+  ],
+  "llmsPages": [],
+  "ignorePaths": [
+    "/privacy/"
+  ],
+  "gscProperty": "sc-domain:handelshuis-kaatsheuvel.nl",
+  "psiUrls": [
+    "/",
+    "/sta-op-stoelen/",
+    "/contact/"
+  ],
+  "aiCrawlers": {
+    "training": "allow"
+  }
+}

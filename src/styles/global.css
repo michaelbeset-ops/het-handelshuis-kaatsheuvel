@@ -1,8 +1,7 @@
 @import "tailwindcss";
 
-@import "@fontsource/schibsted-grotesk/600.css";
-@import "@fontsource/schibsted-grotesk/800.css";
-@import "@fontsource/schibsted-grotesk/900.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
 @import "@fontsource/public-sans/400.css";
 @import "@fontsource/public-sans/500.css";
 @import "@fontsource/public-sans/700.css";
@@ -13,23 +12,23 @@
   --radius-*: initial;
   --shadow-*: initial;
 
-  /* Eén kleur: cognac, het leer uit hun showroom. Verder espresso (donker) en linnen (licht). */
-  --color-merk: #a9501f;        /* knoppen, wit erop 5,3:1 */
-  --color-merk-diep: #8a3f17;   /* hover */
-  --color-merk-licht: #e8925f;  /* merk als tekst op donker */
-  --color-linnen: #f6f0e8;      /* lichte secties */
-  --color-linnen-2: #ece3d7;
-  --color-linnen-3: #d5c7b6;
+  /* Naar hun logo: rood van het huisje, antraciet van de letters, wit. Geen andere kleuren. */
+  --color-merk: #d42a2a;        /* logo-rood, wit erop 5:1 */
+  --color-merk-diep: #ad1f1f;   /* hover */
+  --color-merk-licht: #ff6a5c;  /* merk als tekst op donker */
+  --color-linnen: #f6f5f3;      /* lichte secties */
+  --color-linnen-2: #edebe8;
+  --color-linnen-3: #d3d0cb;
   --color-wit: #ffffff;
-  --color-inkt: #1b1512;        /* espresso */
-  --color-inkt-2: #272019;
-  --color-inkt-3: #33291f;
-  --color-steen: #66574b;       /* bijtekst op licht */
-  --color-mist: #c0b2a5;        /* bijtekst op donker */
+  --color-inkt: #222222;        /* antraciet van het logo */
+  --color-inkt-2: #2c2c2c;
+  --color-inkt-3: #3a3a3a;
+  --color-steen: #5d5b58;       /* bijtekst op licht */
+  --color-mist: #c2c0bc;        /* bijtekst op donker */
   --color-lijn: #ffffff21;
-  --color-lijn-licht: #1b151221;
+  --color-lijn-licht: #22222221;
 
-  --font-kop: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-kop: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --font-sans: "Public Sans", "Segoe UI", system-ui, sans-serif;
 
   --text-xs: 0.8125rem;
@@ -37,10 +36,10 @@
   --text-base: 1.0625rem;
   --text-lg: 1.1875rem;
   --text-xl: 1.375rem;
-  --text-2xl: clamp(1.45rem, 1vw + 1.15rem, 1.9rem);
-  --text-3xl: clamp(2rem, 2.4vw + 1.1rem, 3.2rem);
-  --text-4xl: clamp(2.3rem, 3.4vw + 1rem, 4.4rem);
-  --text-hero: clamp(2.9rem, 6vw + .4rem, 6.9rem);
+  --text-2xl: clamp(1.6rem, 1vw + 1.3rem, 2.1rem);
+  --text-3xl: clamp(2.3rem, 2.6vw + 1.3rem, 3.7rem);
+  --text-4xl: clamp(2.7rem, 3.8vw + 1.2rem, 5.2rem);
+  --text-hero: clamp(3.6rem, 7vw + .6rem, 8.6rem);
 
   --radius-sm: 12px;
   --ease-zacht: cubic-bezier(.22, .61, .36, 1);
@@ -57,8 +56,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  h1, h2, h3 { font-family: var(--font-kop); font-weight: 900; line-height: .97; letter-spacing: -.04em; text-wrap: balance; }
-  h3 { font-weight: 800; letter-spacing: -.025em; line-height: 1.05; }
+  h1, h2, h3 { font-family: var(--font-kop); font-weight: 700; line-height: .98; letter-spacing: -.01em; text-wrap: balance; }
+  h3 { letter-spacing: 0; line-height: 1.05; }
   p { text-wrap: pretty; }
   ::selection { background: var(--color-merk); color: var(--color-wit); }
   :focus-visible { outline: 2px solid var(--color-merk); outline-offset: 3px; }
@@ -78,13 +77,13 @@
   .eyebrow::before { content: ""; width: 1.6rem; height: 2px; background: currentColor; flex: none; }
   .eyebrow-licht { color: var(--color-merk-licht); }
 
-  .kaart { background: var(--color-wit); border: 1px solid var(--color-lijn-licht); border-radius: var(--radius-sm); box-shadow: 0 1px 2px #1b15120d; }
+  .kaart { background: var(--color-wit); border: 1px solid var(--color-lijn-licht); border-radius: var(--radius-sm); box-shadow: 0 1px 2px #2222220d; }
   .chip { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.5rem; padding: .4rem 1.05rem; border: 1.5px solid var(--color-linnen-3); border-radius: 999px; background: var(--color-wit); font-size: .95rem; font-weight: 500; color: var(--color-inkt); text-decoration: none; white-space: nowrap; }
   .chip::before { content: ""; width: .42rem; height: .42rem; border-radius: 999px; background: var(--color-merk); flex: none; }
   .chip-donker { background: transparent; border-color: #ffffff38; color: var(--color-wit); }
   .chip-donker::before { background: var(--color-merk-licht); }
 
-  .stap-nr { font-family: var(--font-kop); font-weight: 900; font-size: 3.2rem; line-height: 1; letter-spacing: -.05em; color: var(--color-merk); }
+  .stap-nr { font-family: var(--font-kop); font-weight: 700; font-size: 3.6rem; line-height: 1; letter-spacing: -.01em; color: var(--color-merk); }
 
   .knop { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 3.25rem; padding: 0 1.6rem; border-radius: 999px; font-family: var(--font-sans); font-size: 1.05rem; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .25s var(--ease-zacht), color .25s var(--ease-zacht), border-color .25s var(--ease-zacht), transform .25s var(--ease-zacht); }
   .knop svg { width: 1.2rem; height: 1.2rem; flex: none; }
@@ -105,17 +104,43 @@
   .keuze { position: relative; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .45rem 1rem; border: 1.5px solid #ffffff38; border-radius: 999px; font-weight: 500; color: var(--color-wit); cursor: pointer; transition: border-color .2s, background-color .2s; }
   .keuze input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
   .keuze:hover { border-color: #ffffff80; }
-  .keuze:has(input:checked) { border-color: var(--color-merk-licht); background: #e8925f24; }
+  .keuze:has(input:checked) { border-color: var(--color-merk-licht); background: #ff6a5c24; }
   .keuze:has(input:focus-visible) { outline: 2px solid var(--color-wit); outline-offset: 2px; }
 
   .veld { display: block; width: 100%; min-height: 3rem; padding: .55rem .9rem; border: 1.5px solid #ffffff38; border-radius: 10px; background: var(--color-inkt-2); color: var(--color-wit); font: inherit; transition: border-color .2s; }
-  .veld::placeholder { color: #9b8d80; }
+  .veld::placeholder { color: #8f8d8a; }
   .veld:hover { border-color: #ffffff80; }
   .veld:focus { outline: none; border-color: var(--color-merk-licht); box-shadow: 0 0 0 1px var(--color-merk-licht); }
   .veld-label { display: block; font-size: .95rem; font-weight: 500; color: var(--color-mist); margin-bottom: .45rem; }
 
   /* Plattegrond op schaal */
   .plat { position: relative; border-radius: var(--radius-sm); background-color: var(--color-inkt-2); background-image: linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px); background-size: var(--raster, 10%) var(--raster, 10%); }
+
+  /* Reviews als lopende band, van links naar rechts. Pauzeert bij aanwijzen of focus. */
+  .band { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  .band-spoor { display: flex; width: max-content; padding-block: .5rem; animation: band 80s linear infinite; }
+  .band-spoor > li { flex: none; margin-right: 1.25rem; }
+  .band:hover .band-spoor, .band:focus-within .band-spoor { animation-play-state: paused; }
+  @keyframes band { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .band { overflow-x: auto; -webkit-mask-image: none; mask-image: none; padding-inline: 1.25rem; }
+    .band-spoor > li[aria-hidden='true'] { display: none; }
+  }
+
+  /* Sta-op stoel in drie standen */
+  .stand { opacity: 0; transform: scale(1.03); transition: opacity .7s var(--ease-zacht), transform 1.2s var(--ease-zacht); }
+  .stand.is-aan { opacity: 1; transform: none; }
+  .stand-knop { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; min-height: 3.6rem; padding: .6rem .9rem; border: 1.5px solid var(--color-linnen-3); border-radius: 10px; background: var(--color-wit); font-family: var(--font-kop); font-weight: 700; font-size: 1.25rem; letter-spacing: 0; color: var(--color-inkt); text-align: left; cursor: pointer; transition: background-color .25s, border-color .25s, color .25s; }
+  .stand-knop:hover { border-color: var(--color-merk); }
+  .stand-knop[aria-pressed='true'] { background: var(--color-merk); border-color: var(--color-merk); color: var(--color-wit); }
+
+
+  /* Vaste kop die verschijnt na de hero */
+  .plak { position: fixed; inset-inline: 0; top: 0; z-index: 45; transform: translateY(-110%); transition: transform .4s var(--ease-zacht); background: #fffffff5; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--color-lijn-licht); box-shadow: 0 1px 12px #2222220f; }
+  .plak.is-aan { transform: none; }
+
+  .vraag summary::-webkit-details-marker { display: none; }
+  .vraag summary:hover h3 { color: var(--color-merk); }
 
   .js .rijs { opacity: 0; transform: translateY(16px); transition: opacity .9s var(--ease-zacht), transform .9s var(--ease-zacht); transition-delay: var(--d, 0s); }
   .js .rijs.in { opacity: 1; transform: none; }

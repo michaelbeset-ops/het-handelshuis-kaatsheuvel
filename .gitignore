@@ -3,3 +3,6 @@ dist/
 .astro/
 shots/
 bron/
+dist-klant/
+.seo/out/
+.indexnow-state.json

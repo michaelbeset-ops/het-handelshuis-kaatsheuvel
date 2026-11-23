@@ -15,3 +15,9 @@ Eigen foto's uit hun Marktplaats-advertenties (marktplaats.nl/u/het-handelshuis/
 - s-fauteuil.jpg = mp107 ("Hoekbanken en bankstellen Uitverkoop!!")
 - s-leer.jpg = mp054 ("Showroom bankstellen, hoeken tegen Scherpe prijzen!!")
 Alle zonder prijsteksten in beeld gekozen.
+
+staop-a/b/c/d.jpg: mp046 (uitsnede zonder prijstekst), mp034, mp124, mp033. c-draai.jpg: mp031 (uitsnede zonder prijstekst).
+stand-zit/relax/op.jpg: mp124, mp122, mp121 (dezelfde blauwe sta-op stoel in drie standen).
+
+23-11-2026, van hun Facebook-pagina (facebook.com/HethandelshuisKaatsheuvel/photos), originelen in bron/fb:
+c-draai.jpg = fbid 1683801377083858, c-hoek.jpg = fbid 1674045301392799, staop-d.jpg = fbid 1674045358059460, s-fauteuil.jpg = fbid 1674045534726109.

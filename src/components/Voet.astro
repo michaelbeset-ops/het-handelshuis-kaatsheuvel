@@ -5,13 +5,13 @@ import Icoon from './Icoon.astro';
 const jaar = new Date().getFullYear();
 const thuis = Astro.url.pathname.replace(/\/$/, '') === import.meta.env.BASE_URL.replace(/\/$/, '');
 const h = (id: string) => (thuis ? `#${id}` : url(`#${id}`));
-const collectie = ['Hoekbanken', 'Bankstellen', 'Relaxstoelen', 'Sta-op stoelen', 'Eettafels en stoelen', 'Mango houten meubels', 'Boxsprings'];
+const collectie = ['Relaxstoelen', 'Hoekbanken', 'Bankstellen', 'Draaistoelen', 'Eettafels en stoelen', 'Mango houten meubels', 'Boxsprings en hoog-laag bedden'];
 ---
 <footer class="bg-inkt text-mist">
   <div class="wrap grid gap-x-10 gap-y-12 py-16 text-[.95rem] sm:grid-cols-2 md:py-24 lg:grid-cols-12">
     <div class="lg:col-span-4">
-      <Merk />
-      <p class="mt-6 max-w-xs">Meubelwinkel in {site.plaats} met 1500 m² aan meubels. Vriendelijk geprijsde meubels sinds 1990.</p>
+      <Merk opDonker />
+      <p class="mt-6 max-w-xs">Meubelwinkel in {site.plaats} met 1500 m² aan meubels. Vriendelijk geprijsde meubels sinds 1990, voor {site.plaats}, Tilburg, Waalwijk, Oosterhout, Breda, 's-Hertogenbosch en omgeving.</p>
       <div class="mt-7 flex items-center gap-3">
         <a href={waHoi} class="knop knop-merk min-h-11 px-5"><Icoon naam="wa" />WhatsApp</a>
         <a href={site.facebook} class="grid h-11 w-11 place-items-center rounded-full border border-lijn text-wit transition-colors hover:border-merk-licht hover:text-merk-licht" aria-label="Facebook"><Icoon naam="fb" class="h-5 w-5" /></a>
@@ -21,6 +21,7 @@ const collectie = ['Hoekbanken', 'Bankstellen', 'Relaxstoelen', 'Sta-op stoelen'
     <div class="lg:col-span-3">
       <p class="font-bold text-wit">Collectie</p>
       <ul class="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 lg:grid-cols-1">
+        <li><a href={url('sta-op-stoelen/')} class="no-underline transition-colors hover:text-merk-licht">Sta-op stoelen</a></li>
         {collectie.map((t) => <li><a href={h('collectie')} class="no-underline transition-colors hover:text-merk-licht">{t}</a></li>)}
       </ul>
     </div>
@@ -28,15 +29,18 @@ const collectie = ['Hoekbanken', 'Bankstellen', 'Relaxstoelen', 'Sta-op stoelen'
       <p class="font-bold text-wit">Contact</p>
       <ul class="mt-5 space-y-2">
         <li><a href={site.telHref} class="num no-underline hover:text-merk-licht">{site.tel}</a> <span class="text-mist/80">(ook WhatsApp)</span></li>
+        <li><a href={`mailto:${site.email}`} class="break-all no-underline hover:text-merk-licht">{site.email}</a></li>
         <li>{site.straat}<br />{site.postcode} {site.plaats}</li>
-        <li><a href={site.route} class="no-underline hover:text-merk-licht">Route plannen</a></li>
+        <li><a href={url('contact/')} class="no-underline hover:text-merk-licht">Contact en route</a></li>
+        <li><a href={h('service')} class="no-underline hover:text-merk-licht">Bezorgen en ophaalservice binnen {site.ophaalKm} km</a></li>
         <li><a href={site.marktplaats} class="no-underline hover:text-merk-licht">Aanbod op Marktplaats</a></li>
       </ul>
     </div>
     <div class="lg:col-span-2">
       <p class="font-bold text-wit">Openingstijden</p>
       <ul class="mt-5 space-y-3">
-        <li><span class="block text-wit">Dinsdag t/m zaterdag</span>{site.open.tekst}</li>
+        <li><span class="block text-wit">Dinsdag t/m vrijdag</span>{site.open.tekst}</li>
+        <li><span class="block text-wit">Zaterdag</span>{site.open.tekstZa}</li>
         <li><span class="block text-wit">Zondag en maandag</span>Gesloten</li>
       </ul>
     </div>
@@ -45,6 +49,6 @@ const collectie = ['Hoekbanken', 'Bankstellen', 'Relaxstoelen', 'Sta-op stoelen'
     <p>© {jaar} {site.naam}, {site.plaats}</p>
     <p class="flex flex-wrap gap-x-6 gap-y-2"><a href={url('privacy/')} class="no-underline hover:text-wit">Privacyverklaring</a><span>Website door Sitefront</span></p>
   </div>
-  {site.voorstel && <p class="wrap pb-8 text-xs">Foto's van meubels en showroom uit jullie eigen advertenties op Marktplaats. Sfeerfoto via Unsplash, ter illustratie. Reviews letterlijk van Google (stand 12 oktober 2026).</p>}
+  {site.voorstel && <p class="wrap pb-8 text-xs">Foto's van meubels en showroom uit jullie eigen advertenties op Marktplaats. Sfeerfoto via Unsplash, ter illustratie. Reviews letterlijk van Google (stand 12 oktober 2026). Openingstijden van Google. Ophaalservice volgens opgave van de eigenaar.</p>}
   <div class="h-14 md:hidden" aria-hidden="true"></div>
 </footer>

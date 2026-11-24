@@ -82,13 +82,13 @@ const sterren = [1, 2, 3, 4, 5];
           <p class="hero-lead mt-5 max-w-xl text-[1.06rem] leading-relaxed text-wit/90 md:mt-6 md:text-[1.3rem]">Sta-op stoelen, relaxstoelen, hoekbanken, bankstellen en boxsprings. Veel op voorraad en direct mee te nemen, of op maat en in uw kleur.</p>
           <div class="hero-knoppen mt-7 flex flex-wrap gap-3 md:mt-8">
             <a href={waHoi} class="knop knop-merk"><Icoon naam="wa" />Vraag wat er staat</a>
-            <a href={site.telHref} class="knop knop-wit num hidden md:inline-flex"><Icoon naam="tel" />{site.tel}</a>
+            <a href="#collectie" class="knop knop-wit hidden md:inline-flex">Bekijk de collectie</a>
             <a href={site.telHref} class="knop knop-wit w-[3.25rem] px-0 md:hidden" aria-label={`Bel ${site.tel}`}><Icoon naam="tel" /></a>
           </div>
           <ul class="hero-meta mt-7 flex flex-wrap gap-x-7 gap-y-2 text-[.95rem] text-wit/90 md:mt-8">
             <li class="flex items-center gap-2"><span class="flex text-merk-licht" aria-hidden="true">{sterren.map(() => <Icoon naam="ster" class="h-4 w-4" />)}</span><b class="num text-wit">{site.google.score}</b> op Google, {site.google.aantal} reviews</li>
-            <li class="flex items-center gap-2"><Icoon naam="klok" class="h-4 w-4 text-merk-licht" /><span data-status>{site.open.kort}</span></li>
-            <li class="flex items-center gap-2"><Icoon naam="bus" class="h-4 w-4 text-merk-licht" />Ophaalservice binnen {site.ophaalKm} km</li>
+            <li class="flex items-center gap-2 lg:hidden"><Icoon naam="klok" class="h-4 w-4 text-merk-licht" /><span data-status>{site.open.kort}</span></li>
+            <li class="flex items-center gap-2 lg:hidden"><Icoon naam="bus" class="h-4 w-4 text-merk-licht" />Ophaalservice binnen {site.ophaalKm} km</li>
           </ul>
         </div>
       </div>

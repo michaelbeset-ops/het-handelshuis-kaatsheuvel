@@ -47,8 +47,10 @@
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1.5rem; background: var(--color-inkt); }
+  /* Donkere body: iOS kleurt de statusbalk en het doorveren bovenaan naar de body-kleur. Het lichte vlak zit op main. */
+  main { background-color: var(--color-linnen); }
   body {
-    background-color: var(--color-linnen);
+    background-color: var(--color-inkt);
     color: var(--color-inkt);
     font-family: var(--font-sans);
     font-size: var(--text-base);

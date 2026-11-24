@@ -1,19 +1,31 @@
 ---
 // Kop in de kleuren van het logo: antraciet vlak, witte letters, rood huisje en rode knop.
-// Bovenbalk: wat een bezoeker praktisch wil weten (nu open?, adres, ophaalservice).
-// Menu: naar de pagina's zelf. Sta-op stoelen los, de andere soorten onder "Collectie".
-// Rechts: het telefoonnummer groot (veel klanten bellen liever) en de WhatsApp-knop.
+// Desktop: bovenbalk met wat een bezoeker praktisch wil weten (nu open?, adres, ophaalservice),
+//   menu naar de pagina's zelf, het telefoonnummer groot en de WhatsApp-knop.
+// Mobiel: een dunne balk met alleen het logo en de menuknop. Het menu toont de soorten als fototegels,
+//   daaronder drie regels en de knoppen Bellen en WhatsApp. Er is geen vaste balk onderaan.
+import { Image } from 'astro:assets';
 import { url, waHoi, site } from '../data/site';
 import { soorten } from '../data/soorten';
 import Icoon from './Icoon.astro';
 import Merk from './Merk.astro';
+import staop from '../assets/staop-d.jpg';
 interface Props { thuis?: boolean }
 const { thuis = true } = Astro.props;
 const h = (id: string) => (id.endsWith('/') ? url(id) : thuis ? `#${id}` : url(`#${id}`));
 const link = 'text-wit no-underline transition-colors duration-200 hover:text-merk-licht';
+const tegels = [
+  { naam: 'Sta-op stoelen', href: url('sta-op-stoelen/'), src: staop },
+  ...soorten.filter((s) => s.fotos.length).map((s) => ({ naam: s.naam, href: url(`${s.slug}/`), src: s.fotos[0].src })),
+];
+const regels = [
+  { naam: 'Showroom en openingstijden', href: h('showroom') },
+  { naam: 'Contact en route', href: url('contact/') },
+  { naam: 'Veelgestelde vragen', href: url('veelgestelde-vragen/') },
+];
 ---
-<header class="relative z-40 bg-inkt">
-  <div class="hidden border-b border-lijn lg:block">
+<header class="kop relative z-40 bg-inkt">
+  <div class="kop-top hidden border-b border-lijn lg:block">
     <div class="wrap flex h-11 items-center justify-between gap-6 text-[.875rem] text-wit/90">
       <ul class="flex items-center gap-7">
         <li class="flex items-center gap-2.5 font-bold text-wit"><span class="h-2.5 w-2.5 rounded-full bg-mist" data-kop-stip></span><span data-kop-status>{site.open.kort}</span></li>
@@ -27,7 +39,7 @@ const link = 'text-wit no-underline transition-colors duration-200 hover:text-me
       </div>
     </div>
   </div>
-  <div class="wrap flex h-20 items-center justify-between gap-3 md:h-24 md:gap-6">
+  <div class="kop-balk wrap flex h-16 items-center justify-between gap-3 md:h-24 md:gap-6">
     <Merk opDonker />
     <nav aria-label="Hoofdmenu" class="hidden lg:block">
       <ul class="flex items-center gap-6 whitespace-nowrap text-[1.02rem] font-medium xl:gap-8">
@@ -43,24 +55,38 @@ const link = 'text-wit no-underline transition-colors duration-200 hover:text-me
       </ul>
     </nav>
     <div class="flex items-center gap-4 xl:gap-6">
-      <a href={site.telHref} class="num hidden items-center gap-2.5 font-kop text-[1.6rem] font-bold leading-none text-wit no-underline transition-colors hover:text-merk-licht md:flex"><Icoon naam="tel" class="h-5 w-5 text-merk-licht" />{site.tel}</a>
+      <a href={site.telHref} class="kop-tel num hidden items-center gap-2.5 font-kop text-[1.6rem] font-bold leading-none text-wit no-underline transition-colors hover:text-merk-licht md:flex"><Icoon naam="tel" class="h-5 w-5 text-merk-licht" />{site.tel}</a>
       <a href={waHoi} class="knop knop-merk hidden min-h-11 px-5 md:inline-flex"><Icoon naam="wa" />WhatsApp</a>
-      <button type="button" class="grid h-11 w-11 place-items-center text-wit lg:hidden" aria-expanded="false" aria-controls="menu-nav" data-menu-knop>
+      <button type="button" class="menu-knop grid h-12 w-12 flex-none place-items-center text-wit lg:hidden" aria-expanded="false" aria-controls="menu-nav" data-menu-knop>
         <span class="sr-only">Menu</span>
-        <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
+        <svg viewBox="0 0 24 24" class="menu-open h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
+        <svg viewBox="0 0 24 24" class="menu-dicht h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
     </div>
   </div>
-  <nav id="menu-nav" aria-label="Menu" class="absolute inset-x-0 top-full hidden max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-lijn bg-inkt shadow-[0_18px_30px_#22222266] lg:hidden" data-menu>
-    <div class="wrap pb-7 pt-2">
-      <a href={url('sta-op-stoelen/')} class="block border-b border-lijn py-3.5 font-kop text-[1.9rem] font-bold text-wit no-underline">Sta-op stoelen</a>
-      <ul class="grid grid-cols-2 gap-x-5 border-b border-lijn py-3">
-        {soorten.map((s) => <li><a href={url(`${s.slug}/`)} class="block py-2 text-[1.02rem] font-medium text-wit no-underline">{s.naam}</a></li>)}
+
+  <!-- Mobiel menu: soorten als fototegels, drie regels, en bellen of appen -->
+  <nav id="menu-nav" aria-label="Menu" class="absolute inset-x-0 top-full hidden max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-lijn bg-inkt shadow-[0_18px_30px_#22222266] lg:hidden" data-menu>
+    <div class="wrap pb-6 pt-4">
+      <p class="text-[.75rem] font-bold uppercase tracking-[.14em] text-merk-licht">Collectie</p>
+      <ul class="mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        {tegels.map((t) => (
+          <li><a href={t.href} class="menu-tegel relative isolate flex h-[4.6rem] items-end overflow-hidden rounded-[10px] p-2.5 font-kop text-[1.15rem] font-bold leading-none text-wit no-underline">
+            <Image src={t.src} alt="" widths={[200, 360]} sizes="46vw" quality={60} loading="lazy" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+            <span class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#22222240_0%,#222222e6_100%)]" aria-hidden="true"></span>
+            {t.naam}
+          </a></li>
+        ))}
       </ul>
-      <a href={h('showroom')} class="block border-b border-lijn py-3.5 font-kop text-[1.9rem] font-bold text-wit no-underline">Showroom</a>
-      <a href={url('contact/')} class="block border-b border-lijn py-3.5 font-kop text-[1.9rem] font-bold text-wit no-underline">Contact</a>
-      <p class="flex items-center gap-2.5 pt-5 text-sm font-bold text-wit"><span class="h-2.5 w-2.5 rounded-full bg-mist" data-kop-stip></span><span data-kop-status>{site.open.kort}</span></p>
-      <p class="mt-1.5 text-sm text-mist">{site.straat}, {site.plaats}</p>
+      <ul class="mt-4 border-t border-lijn">
+        {regels.map((r) => <li><a href={r.href} class="menu-regel flex min-h-12 items-center justify-between gap-4 border-b border-lijn py-2 text-[1.08rem] font-bold text-wit no-underline">{r.naam}<Icoon naam="pijl" class="h-4 w-4 flex-none text-merk-licht" /></a></li>)}
+      </ul>
+      <div class="mt-4 grid grid-cols-2 gap-2.5">
+        <a href={site.telHref} class="knop knop-wit px-3 text-[1rem]"><Icoon naam="tel" />Bellen</a>
+        <a href={waHoi} class="knop knop-merk px-3 text-[1rem]"><Icoon naam="wa" />WhatsApp</a>
+      </div>
+      <p class="mt-4 flex items-center gap-2.5 text-sm font-bold text-wit"><span class="h-2.5 w-2.5 flex-none rounded-full bg-mist" data-kop-stip></span><span data-kop-status>{site.open.kort}</span></p>
+      <p class="mt-1 text-sm text-mist">{site.straat}, {site.plaats}</p>
     </div>
   </nav>
 </header>
@@ -75,15 +101,10 @@ const link = 'text-wit no-underline transition-colors duration-200 hover:text-me
       <li><a href={url('contact/')} tabindex="-1" class={link}>Contact</a></li>
     </ul>
     <div class="flex items-center gap-5">
-      <a href={site.telHref} tabindex="-1" class="num flex items-center gap-2 font-kop text-[1.4rem] font-bold leading-none text-wit no-underline hover:text-merk-licht"><Icoon naam="tel" class="h-4 w-4 text-merk-licht" />{site.tel}</a>
+      <a href={site.telHref} tabindex="-1" class="kop-tel num flex items-center gap-2 font-kop text-[1.4rem] font-bold leading-none text-wit no-underline hover:text-merk-licht"><Icoon naam="tel" class="h-4 w-4 text-merk-licht" />{site.tel}</a>
       <a href={waHoi} tabindex="-1" class="knop knop-merk min-h-10 px-5 text-[.98rem]"><Icoon naam="wa" />WhatsApp</a>
     </div>
   </div>
-</div>
-
-<div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 bg-inkt md:hidden">
-  <a href={site.telHref} class="flex min-h-14 items-center justify-center gap-2.5 border-r border-lijn text-[1rem] font-bold text-wit no-underline"><Icoon naam="tel" class="h-5 w-5 text-merk-licht" />Bellen</a>
-  <a href={waHoi} class="flex min-h-14 items-center justify-center gap-2.5 bg-merk text-[1rem] font-bold text-wit no-underline"><Icoon naam="wa" class="h-5 w-5" />WhatsApp</a>
 </div>
 
 <script>

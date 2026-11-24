@@ -83,6 +83,7 @@ const sterren = [1, 2, 3, 4, 5];
           <div class="hero-knoppen mt-7 flex flex-wrap gap-3 md:mt-8">
             <a href={waHoi} class="knop knop-merk"><Icoon naam="wa" />Vraag wat er staat</a>
             <a href={site.telHref} class="knop knop-wit num hidden md:inline-flex"><Icoon naam="tel" />{site.tel}</a>
+            <a href={site.telHref} class="knop knop-wit w-[3.25rem] px-0 md:hidden" aria-label={`Bel ${site.tel}`}><Icoon naam="tel" /></a>
           </div>
           <ul class="hero-meta mt-7 flex flex-wrap gap-x-7 gap-y-2 text-[.95rem] text-wit/90 md:mt-8">
             <li class="flex items-center gap-2"><span class="flex text-merk-licht" aria-hidden="true">{sterren.map(() => <Icoon naam="ster" class="h-4 w-4" />)}</span><b class="num text-wit">{site.google.score}</b> op Google, {site.google.aantal} reviews</li>
@@ -97,7 +98,7 @@ const sterren = [1, 2, 3, 4, 5];
 
   <main>
     <!-- 3. Collectie: mozaiek van fototegels, elke tegel linkt naar de eigen productpagina -->
-    <section id="collectie" class="pb-20 pt-12 md:pb-28 md:pt-16" aria-labelledby="t-coll">
+    <section id="collectie" class="pb-9 pt-10 md:pb-16 md:pt-16" aria-labelledby="t-coll">
       <div class="wrap">
         <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div class="rijs lg:col-span-7">
@@ -132,12 +133,12 @@ const sterren = [1, 2, 3, 4, 5];
             </a>
           </li>
         </ul>
-        <div class="rijs mt-10 flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-10">
-          <p class="shrink-0 pt-2 font-bold">Ook in de winkel</p>
-          <ul class="flex flex-wrap gap-2.5">
-            {ook.map((t) => <li class="chip">{t}</li>)}
-          </ul>
-        </div>
+      </div>
+      <div class="rijs mt-5 flex items-center md:mx-auto md:mt-7 md:max-w-[80rem] md:px-10">
+        <p class="flex-none pl-5 pr-3 font-bold md:pl-0 md:pr-5">Ook in de winkel</p>
+        <ul class="veeg flex flex-1 gap-2 overflow-x-auto pr-5 md:flex-wrap md:overflow-visible md:pr-0">
+          {ook.map((t) => <li class="chip flex-none">{t}</li>)}
+        </ul>
       </div>
     </section>
 
@@ -202,7 +203,7 @@ const sterren = [1, 2, 3, 4, 5];
     </section>
 
     <!-- 8. Reviews -->
-    <section id="reviews" class="bg-inkt py-12 text-wit md:py-16" aria-labelledby="t-rev">
+    <section id="reviews" class="bg-inkt py-9 text-wit md:py-16" aria-labelledby="t-rev">
       <div class="wrap">
         <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div class="rijs lg:col-span-7">
@@ -238,12 +239,12 @@ const sterren = [1, 2, 3, 4, 5];
         </ul>
       </div>
       <div class="wrap">
-        <div class="rijs mt-10 flex flex-col gap-5 border-t border-lijn pt-9 md:flex-row md:items-center md:justify-between">
-          <p class="max-w-md text-mist"><b class="text-wit">Volg Het Handelshuis.</b> Nieuwe modellen en acties ziet u op Facebook en Instagram.</p>
-          <div class="flex flex-wrap gap-3">
-            <a href={site.reviews} target="_blank" rel="noopener" class="knop knop-rand"><Icoon naam="g" />Alle reviews</a>
-            <a href={site.facebook} target="_blank" rel="noopener" class="knop knop-rand"><Icoon naam="fb" />Facebook</a>
-            <a href={site.instagram} target="_blank" rel="noopener" class="knop knop-rand"><Icoon naam="insta" />Instagram</a>
+        <div class="rijs mt-6 flex flex-col gap-4 border-t border-lijn pt-6 md:mt-10 md:flex-row md:items-center md:justify-between md:pt-9">
+          <p class="max-w-md text-mist"><b class="text-wit">Volg Het Handelshuis.</b> <span class="hidden md:inline">Nieuwe modellen en acties ziet u op Facebook en Instagram.</span></p>
+          <div class="grid grid-cols-3 gap-2 md:flex md:flex-wrap md:gap-3">
+            <a href={site.reviews} target="_blank" rel="noopener" class="knop knop-rand volg-knop"><Icoon naam="g" /><span class="md:hidden">Reviews</span><span class="hidden md:inline">Alle reviews</span></a>
+            <a href={site.facebook} target="_blank" rel="noopener" class="knop knop-rand volg-knop"><Icoon naam="fb" />Facebook</a>
+            <a href={site.instagram} target="_blank" rel="noopener" class="knop knop-rand volg-knop"><Icoon naam="insta" />Instagram</a>
           </div>
         </div>
       </div>

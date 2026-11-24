@@ -334,3 +334,7 @@
 }
 @media (max-width: 767px) { .volg-knop { padding-inline: .4rem; gap: .4rem; font-size: .92rem; } .volg-knop svg { width: 1.05rem; height: 1.05rem; } }
 @media (pointer: coarse) { .kop-tel { min-height: 48px; } }
+
+/* Mobiel menu: Collectie klapt uit */
+.menu-uitklap summary::-webkit-details-marker { display: none; }
+.menu-uitklap[open] .menu-pijl { transform: rotate(180deg); }

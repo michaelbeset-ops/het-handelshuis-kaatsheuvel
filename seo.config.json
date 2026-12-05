@@ -1,6 +1,6 @@
 {
   "slug": "het-handelshuis",
-  "site": "https://www.handelshuis-kaatsheuvel.nl",
+  "site": "https://www.het-handelshuis.nl",
   "base": "",
   "githubPagesUrl": "https://michaelbeset-ops.github.io/sitefront/het-handelshuis-kaatsheuvel/",
   "mode": "klant",
@@ -206,7 +206,7 @@
   "ignorePaths": [
     "/privacy/"
   ],
-  "gscProperty": "sc-domain:handelshuis-kaatsheuvel.nl",
+  "gscProperty": "sc-domain:het-handelshuis.nl",
   "psiUrls": [
     "/",
     "/sta-op-stoelen/",
